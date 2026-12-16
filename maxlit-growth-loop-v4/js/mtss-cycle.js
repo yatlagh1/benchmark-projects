@@ -8,32 +8,32 @@
 /* shape: circle = assessment, box = instruction, bar = Program Assessments */
 const STEPS = [
   { group: 'Tier 1', sub: 'Core Instruction for All' },
-  { key:'screening', icon:'fa-magnifying-glass-chart', shape:'circle', x:110, y:350, w:180, h:180, big:true, tiers:[1,2,3],
+  { key:'screening', icon:'fa-magnifying-glass-chart', shape:'circle', x:104, y:315, w:200, h:200, big:true, tiers:[1,2,3],
     name:'Universal Screening & Growth Monitoring' },
-  { key:'core', icon:'fa-chalkboard-user', shape:'box', x:360, y:350, w:220, h:180, tiers:[1], tier:'Tier 1',
+  { key:'core', icon:'fa-chalkboard-user', shape:'box', x:366, y:315, w:236, h:210, tiers:[1], tier:'Tier 1',
     name:'Collaborative Core Time', desc:'Core instruction with embedded assessment',
     about:'Whole-class core instruction for every student. Checks for understanding are built into the lessons, so teachers see how the class is doing as they teach.',
     who:'All students (Tier 1)', when:'Daily' },
-  { key:'winn', icon:'fa-people-group', shape:'box', x:640, y:350, w:220, h:180, tiers:[1,2], tier:'Tiers 1 & 2',
+  { key:'winn', icon:'fa-people-group', shape:'box', x:646, y:315, w:236, h:210, tiers:[1,2], tier:'Tiers 1 & 2',
     name:'WINN Time', desc:'Small group lessons aligned to daily core',
     about:'“What I Need Now” time. Students work in small groups on lessons that line up with that day’s core instruction, giving extra practice or extension.',
     who:'Tier 1 and Tier 2 students', when:'Daily, after core' },
-  { key:'flex', icon:'fa-clipboard-check', shape:'box', x:920, y:350, w:220, h:180, tiers:[1], tier:'Tier 1',
+  { key:'flex', icon:'fa-clipboard-check', shape:'box', x:926, y:315, w:236, h:210, tiers:[1], tier:'Tier 1',
     name:'End-of-Unit Flex Days & Assessments',
     about:'At the end of each unit, flex days are used to reteach, review or extend, and unit assessments measure what students learned. Results feed back into screening and planning for the next unit.',
     who:'All students', when:'End of each unit' },
-  { key:'program', icon:'fa-list-check', shape:'bar', x:640, y:147, w:780, h:56, tiers:[1],
+  { key:'program', icon:'fa-list-check', shape:'bar', x:646, y:112, w:796, h:64, tiers:[1],
     name:'Program Assessments', desc:'inform every Tier 1 step',
     about:'The program’s built-in assessments inform all three Tier 1 parts of the cycle: core time, small groups and end-of-unit decisions.',
     who:'All students', when:'Throughout each unit' },
   { group: 'Tiers 2 & 3', sub: 'Support path for students who need more' },
-  { key:'diagnostic', icon:'fa-stethoscope', shape:'circle', x:360, y:640, w:146, h:146, tiers:[2,3],
+  { key:'diagnostic', icon:'fa-stethoscope', shape:'circle', x:366, y:621, w:176, h:176, tiers:[2,3],
     name:'Diagnostic Skills Assessment' },
-  { key:'intervention', icon:'fa-bullseye', shape:'box', x:640, y:640, w:220, h:180, tiers:[2,3], tier:'Tiers 2 & 3',
+  { key:'intervention', icon:'fa-bullseye', shape:'box', x:646, y:621, w:236, h:210, tiers:[2,3], tier:'Tiers 2 & 3',
     name:'WINN Time Intervention', desc:'Skill-specific lessons + quick checks',
     about:'Targeted and intensive support from the Support & Acceleration Lesson Bank: skill-specific lessons, each with a quick check to see whether the skill is in place.',
     who:'Tier 2 and Tier 3 students', when:'During WINN Time' },
-  { key:'progress', icon:'fa-chart-line', shape:'circle', x:920, y:640, w:146, h:146, tiers:[2,3],
+  { key:'progress', icon:'fa-chart-line', shape:'circle', x:926, y:621, w:176, h:176, tiers:[2,3],
     name:'Ongoing Progress Monitoring' }
 ];
 
@@ -107,23 +107,23 @@ const GUIDES = {
 
 /* d = line, heads = [tip x, tip y, angle]. Two heads = a two-way arrow. */
 const ARROWS = [
-  { from:'screening', to:'core',  t:1, d:'M203 350H234', heads:[[247,350,0]] },
-  { from:'core', to:'winn',       t:1, d:'M473 350H514', heads:[[527,350,0]] },
-  { from:'winn', to:'flex',       t:1, d:'M753 350H794', heads:[[807,350,0]] },
-  { from:'flex', to:'screening',  t:1, d:'M1033 350H1090Q1120 350 1120 320V70Q1120 40 1090 40H140Q110 40 110 70V243', heads:[[110,257,90]] },
-  { from:'program', to:'core',    t:1, d:'M360 178V243', heads:[[360,257,90]] },
-  { from:'program', to:'winn',    t:1, d:'M640 178V243', heads:[[640,257,90]] },
-  { from:'program', to:'flex',    t:1, d:'M920 178V243', heads:[[920,257,90]] },
-  { from:'screening', to:'diagnostic', t:3, dots:true, d:'M122 446C135 562 190 638 264 640', heads:[[284,640,0]] },
-  { from:'diagnostic', to:'intervention', t:3, d:'M436 640H514', heads:[[527,640,0]] },
-  { from:'intervention', to:'winn', t:2, dots:true, d:'M624 542V464', heads:[[624,443,-90]] },
-  { from:'winn', to:'intervention', t:3, dots:true, d:'M656 448V526', heads:[[656,547,90]] },
-  { from:'intervention', to:'progress', t:3, d:'M766 640H831', heads:[[844,640,0],[753,640,180]] },
-  { from:'progress', to:'flex',   t:3, d:'M920 564V456', heads:[[920,443,-90]] }
+  { from:'screening', to:'core',  t:1, d:'M207 315H232', heads:[[245,315,0]] },
+  { from:'core', to:'winn',       t:1, d:'M487 315H512', heads:[[525,315,0]] },
+  { from:'winn', to:'flex',       t:1, d:'M767 315H792', heads:[[805,315,0]] },
+  { from:'flex', to:'screening',  t:1, d:'M1047 315H1080Q1110 315 1110 285V52Q1110 22 1080 22H134Q104 22 104 52V198', heads:[[104,212,90]] },
+  { from:'program', to:'core',    t:1, d:'M366 147V193', heads:[[366,207,90]] },
+  { from:'program', to:'winn',    t:1, d:'M646 147V193', heads:[[646,207,90]] },
+  { from:'program', to:'flex',    t:1, d:'M926 147V193', heads:[[926,207,90]] },
+  { from:'screening', to:'diagnostic', t:3, dots:true, d:'M114 421C124 540 176 619 254 621', heads:[[275,621,0]] },
+  { from:'diagnostic', to:'intervention', t:3, d:'M457 621H512', heads:[[525,621,0]] },
+  { from:'intervention', to:'winn', t:2, dots:true, d:'M629 511V444', heads:[[629,423,-90]] },
+  { from:'winn', to:'intervention', t:3, dots:true, d:'M663 425V492', heads:[[663,513,90]] },
+  { from:'intervention', to:'progress', t:3, d:'M780 621H822', heads:[[835,621,0],[767,621,180]] },
+  { from:'progress', to:'flex',   t:3, d:'M926 530V436', heads:[[926,423,-90]] }
 ];
 const LABELS = [
-  { t:1, x:640, y:40, text:'Repeats every unit' },
-  { t:3, x:350, y:520, text:'Support path for students who need more' }
+  { t:1, x:646, y:22, text:'Repeats every unit' },
+  { t:3, x:378, y:468, text:'Support path for students who need more' }
 ];
 
 /* Tier filters: the arrows of that color, the steps at both ends of them, and
