@@ -3,27 +3,26 @@
    tiers and descriptions are the slide's own words; so are the arrows.
    All positions are in the 1200 x 622 space of the SVG's viewBox. */
 
-/* shape: circle = assessment, box = instruction (as on the slide)
-   views: which toggle views the step belongs to */
+/* shape: circle = assessment, box = instruction (as on the slide) */
 const STEPS = [
   { group: 'Tier 1', sub: 'Core Instruction for All' },
-  { key:'screening', shape:'circle', x:112, y:298, w:192, h:192, big:true, views:['t1','t23'],
+  { key:'screening', shape:'circle', x:112, y:298, w:192, h:192, big:true,
     name:'Universal Screening & Growth Monitoring' },
-  { key:'core', shape:'box', x:395, y:298, w:220, h:144, tiers:[1], tier:'Tier 1', views:['t1'],
+  { key:'core', shape:'box', x:395, y:298, w:220, h:144, tiers:[1], tier:'Tier 1',
     name:'Collaborative Core Time', desc:'Core Instruction with Embedded Assessment' },
-  { key:'winn', shape:'box', x:685, y:298, w:220, h:144, tiers:[1,2], tier:'Tiers 1 & 2', views:['t1','t23'],
+  { key:'winn', shape:'box', x:685, y:298, w:220, h:144, tiers:[1,2], tier:'Tiers 1 & 2',
     name:'WINN Time', desc:'Small Group Lessons Aligned to Daily Core Instruction' },
-  { key:'flex', shape:'box', x:975, y:298, w:220, h:144, tiers:[1], tier:'Tier 1', views:['t1','t23'],
+  { key:'flex', shape:'box', x:975, y:298, w:220, h:144, tiers:[1], tier:'Tier 1',
     name:'End-of-Unit Flex Days & Assessments' },
-  { key:'program', shape:'circle', x:685, y:104, w:116, h:116, views:['t1'],
+  { key:'program', shape:'circle', x:685, y:104, w:116, h:116,
     name:'Program Assessments' },
   { group: 'Tiers 2 & 3', sub: 'Targeted and Intensive Support' },
-  { key:'diagnostic', shape:'circle', x:395, y:532, w:140, h:140, views:['t23'],
+  { key:'diagnostic', shape:'circle', x:395, y:532, w:140, h:140,
     name:'Diagnostic Skills Assessment' },
-  { key:'intervention', shape:'box', x:685, y:532, w:270, h:152, tiers:[2,3], tier:'Tiers 2 & 3', views:['t23'],
+  { key:'intervention', shape:'box', x:685, y:532, w:270, h:152, tiers:[2,3], tier:'Tiers 2 & 3',
     name:'WINN Time Intervention',
     desc:'Support & Acceleration Lesson Bank: Skill-specific Lessons and Quick Check Assessments' },
-  { key:'progress', shape:'circle', x:975, y:532, w:140, h:140, views:['t23'],
+  { key:'progress', shape:'circle', x:975, y:532, w:140, h:140,
     name:'Ongoing Progress Monitoring' }
 ];
 
@@ -47,6 +46,14 @@ const ARROWS = [
   { from:'progress', to:'flex',   t:3, d:'M975 460V385', heads:[[975,374,-90]] }
 ];
 
+/* Tier filters: the arrows of that color, the steps at both ends of them, and
+   Universal Screening (every student). Listed in path order for the stacked layout. */
+const PATHS = {
+  1: ['screening','core','winn','flex','program'],
+  2: ['screening','intervention','winn'],
+  3: ['screening','diagnostic','intervention','progress','flex','winn']
+};
+
 const NODES = STEPS.filter(s => s.key);
 const byKey = k => NODES.find(s => s.key === k);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]);
@@ -55,7 +62,7 @@ const nb = s => esc(s).replace(/ &amp; (\d)/g, '&nbsp;&amp;&nbsp;$1');
 
 const map = document.getElementById('map'), lines = document.getElementById('lines');
 const info = document.getElementById('info'), status = document.getElementById('srStatus');
-const segBtns = [...document.querySelectorAll('.seg button')];
+const filterBtns = [...document.querySelectorAll('.filter button')];
 const narrow = matchMedia('(max-width:999px)');
 let view = 'all', sel = null;
 
@@ -64,7 +71,7 @@ const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
 STEPS.forEach(s => {
   if (s.group) {                       /* headings: only shown in the stacked layout */
     const h = document.createElement('p');
-    h.className = 'grp'; h.dataset.group = s.group === 'Tier 1' ? 't1' : 't23';
+    h.className = 'grp';
     h.innerHTML = '<b>' + nb(s.group) + '</b> ' + esc(s.sub);
     map.appendChild(h); return;
   }
@@ -85,10 +92,8 @@ lines.innerHTML = ARROWS.map((a, i) =>
   '</g>').join('');
 
 /* ---------- state ---------- */
-const inView = s => view === 'all' || s.views.includes(view);
-const arrowInView = a => view === 'all' || (view === 't1' ? a.t === 1 : a.t !== 1);
-/* stacked layout: each step is listed once, under its own path's heading */
-const inList = s => view === 'all' || (view === 't1') === s.views.includes('t1');
+const inView = s => view === 'all' || PATHS[view].includes(s.key);
+const arrowInView = a => view === 'all' || a.t === +view;
 const touches = (a, k) => a.from === k || a.to === k;
 
 function render() {
@@ -98,18 +103,33 @@ function render() {
     const s = byKey(b.dataset.key), on = s.key === sel;
     b.classList.toggle('is-sel', on);
     b.classList.toggle('is-out', !inView(s) || (!!sel && !near.has(s.key)));
-    b.classList.toggle('is-hidden', !inList(s));         /* stacked layout hides these */
+    b.classList.toggle('is-hidden', !inView(s));         /* stacked layout hides these */
     b.setAttribute('aria-pressed', String(on));
   });
-  map.querySelectorAll('.grp').forEach(g => g.classList.toggle('is-hidden', view !== 'all' && g.dataset.group !== view));
+  map.querySelectorAll('.grp').forEach(g => g.classList.toggle('is-hidden', view !== 'all'));
   lines.querySelectorAll('.arrow').forEach(g => {
     const a = ARROWS[g.dataset.i];
     g.classList.toggle('is-out', !arrowInView(a) || (!!sel && !touches(a, sel)));
   });
-  segBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-  document.querySelectorAll('.key li').forEach(li =>
-    li.classList.toggle('is-out', view === 't1' ? li.dataset.t !== '1' : view === 't23' ? li.dataset.t === '1' : false));
+  filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
   renderInfo();
+}
+
+/* stacked layout: put the steps in path order, with an arrow only where the
+   diagram really has one between a step and the next */
+const home = [...map.querySelectorAll('.grp, .step')];
+function order() {
+  const keep = document.activeElement;
+  const path = view === 'all' ? home : PATHS[view].map(k => map.querySelector('[data-key="' + k + '"]'));
+  path.concat(home.filter(el => !path.includes(el))).forEach(el => map.appendChild(el));
+  path.forEach((el, i) => {
+    const next = path[i + 1];
+    const a = next && ARROWS.find(a => a.from === el.dataset.key && a.to === next.dataset.key && arrowInView(a));
+    el.classList.toggle('has-next', !!a);
+    el.classList.toggle('is-two-way', !!a && a.heads.length === 2);
+    if (a) el.dataset.next = a.t;
+  });
+  if (map.contains(keep)) keep.focus({ preventScroll: true });
 }
 
 /* under the diagram: what the selected step connects to. Read straight from
@@ -118,8 +138,10 @@ function links(k, dir) {
   const out = new Map();
   ARROWS.filter(arrowInView).forEach(a => {
     let other = null;
-    if (dir === 'to') other = a.from === k ? a.to : a.both && a.to === k ? a.from : null;
-    else other = a.to === k ? a.from : a.both && a.from === k ? a.to : null;
+    /* a half of the dotted line is one-way when only its own tier is showing */
+    const both = a.both && (view === 'all' || a.heads.length === 2);
+    if (dir === 'to') other = a.from === k ? a.to : both && a.to === k ? a.from : null;
+    else other = a.to === k ? a.from : both && a.from === k ? a.to : null;
     if (other) out.set(other, (out.get(other) || new Set()).add(a.t));
   });
   return [...out];
@@ -147,22 +169,23 @@ function placeInfo() {
 
 function select(k, fromInfo) {
   sel = k === sel && !fromInfo ? null : k;
-  if (sel && !(narrow.matches ? inList : inView)(byKey(sel))) view = 'all';
+  /* a step outside the filter, or with no line of that color, opens all tiers */
+  if (sel && view !== 'all' && !(inView(byKey(sel)) && ARROWS.some(a => touches(a, sel) && arrowInView(a)))) { view = 'all'; order(); }
   render();
   if (!sel) { status.textContent = 'Selection cleared'; return; }
   status.textContent = byKey(sel).name + ' selected';
   if (fromInfo) map.querySelector('[data-key="' + sel + '"]').focus({ preventScroll: !narrow.matches });
 }
-/* switching views draws that view's solid lines in once */
+/* picking a tier draws that tier's solid lines in once */
 function setView(v) {
   if (v === view && !sel) return;
-  view = v; sel = null; render();
+  view = v; sel = null; order(); render();
   lines.querySelectorAll('.arrow').forEach(g => g.classList.remove('is-draw'));
   void lines.getBoundingClientRect();
   if (v !== 'all') lines.querySelectorAll('.arrow:not(.is-out)').forEach((g, i) => {
     g.style.setProperty('--d', i * 70 + 'ms'); g.classList.add('is-draw');
   });
-  status.textContent = segBtns.find(b => b.dataset.view === v).textContent + ' view';
+  status.textContent = 'Showing ' + filterBtns.find(b => b.dataset.view === v).textContent;
 }
 
 map.addEventListener('click', e => { const b = e.target.closest('.step'); if (b) select(b.dataset.key); });
@@ -177,7 +200,7 @@ function clearSel() {
   sel = null; render(); status.textContent = 'Selection cleared';
   if (b) b.focus({ preventScroll: true });
 }
-segBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+filterBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) clearSel(); });
 narrow.addEventListener('change', placeInfo);
-render();
+order(); render();

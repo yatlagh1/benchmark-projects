@@ -1,5 +1,5 @@
 /* MaxLiteracy Assessment & MTSS cycle (v4)
-   Page values (type, blue, lines, card, .seg toggle) are the same as
+   Page values (type, blue, lines, card) are the same as
    maxlit-growth-loop-v2. Tier colors follow the slide: purple, pink, blue. */
 :root{
   --gl-blue:#00539B; --gl-blue-hover:#003F78; --gl-ink:#222; --gl-body:#686666; --gl-line:#E0E3EB;
@@ -21,20 +21,17 @@ button{ font-family:var(--font); touch-action:manipulation; -webkit-tap-highligh
 .a-lede{ margin:12px 0 0; font-size:18px; line-height:1.65; font-weight:500; color:var(--gl-body); }
 .tool{ margin-top:20px; padding:24px 28px 28px; background:#fff; border:1px solid var(--gl-line); border-radius:16px;
   box-shadow:0 4px 16px rgba(0,45,90,.06); }
-.tool__bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; margin-bottom:20px; }
-.seg{ display:inline-flex; background:var(--gl-seg); border-radius:999px; padding:4px; gap:4px; }
-.seg button{ border:0; background:transparent; font-size:14.5px; font-weight:700; color:var(--gl-body); padding:10px 18px;
-  min-height:44px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .2s, color .2s, box-shadow .2s; }
-.seg button:hover{ color:var(--gl-ink); }
-.seg button[aria-pressed="true"]{ background:#fff; color:var(--gl-ink);
-  box-shadow:0 2px 8px rgba(24,27,68,.12), inset 0 0 0 1px var(--gl-ghost-line); }
-/* key: plain text with a sample of the line */
-.key{ display:flex; flex-wrap:wrap; gap:6px 24px; margin:0; padding:0; list-style:none; font-size:14.5px; line-height:1.4; color:var(--gl-body); }
-.key li{ display:flex; align-items:center; gap:9px; transition:color .25s; }
-.key b{ color:var(--gl-ink); font-weight:700; transition:color .25s; }
-.key i{ width:28px; height:5px; border-radius:3px; background:var(--tc); transition:background .25s; }
-.key .is-out,.key .is-out b{ color:var(--gl-out); }
-.key .is-out i{ background:var(--gl-line-out); }
+/* tier filters: each one also shows its line color, so they are the key too */
+.filter{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+.filter button{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 18px; text-align:left; cursor:pointer;
+  border:1.5px solid var(--gl-ghost-line); border-radius:999px; background:#fff; color:var(--gl-body); font-size:14.5px; line-height:1.3; font-weight:500;
+  transition:background .2s, color .2s, border-color .2s; }
+.filter b{ font-weight:700; color:var(--gl-ink); transition:color .2s; }
+.filter i{ flex:none; width:24px; height:6px; border-radius:3px; background:var(--tc); }
+@media (hover:hover) and (pointer:fine){ .filter button:hover{ border-color:var(--gl-blue); } }
+.filter button[aria-pressed="true"]{ background:var(--gl-blue); border-color:var(--gl-blue); color:#fff; }
+.filter button[aria-pressed="true"] b{ color:#fff; }
+.filter button[aria-pressed="true"] i{ box-shadow:0 0 0 2px #fff; }
 
 /* ---------- diagram ---------- */
 /* steps are placed in % of the same 1200 x 622 space as the lines, and type
@@ -106,9 +103,10 @@ button:focus-visible{ outline:3px solid var(--gl-focus); outline-offset:3px; }
   .lines{ display:none; }
   .grp{ display:block; margin:0 0 12px; font-size:15px; color:var(--gl-body); }
   .grp b{ color:var(--t1); font-weight:700; }
-  .grp[data-group="t23"]{ margin-top:32px; } .grp[data-group="t23"] b{ color:var(--gl-ink); }
+  .grp ~ .grp{ margin-top:20px; } .grp ~ .grp b{ color:var(--gl-ink); }
   .step{ position:relative; left:auto !important; top:auto !important; width:100% !important; height:auto !important; transform:none;
-    min-height:64px; padding:14px 18px; margin-bottom:34px; }
+    min-height:64px; padding:14px 18px; margin-bottom:14px; }
+  .step.has-next{ margin-bottom:34px; }
   .step--circle{ border-radius:999px; }
   .step .step__name,.step--circle .step__name,.step--circle.step--big .step__name{ font-size:17px; }
   .step__tier{ font-size:13.5px; } .step__desc{ display:block; font-size:14.5px; }
@@ -117,21 +115,19 @@ button:focus-visible{ outline:3px solid var(--gl-focus); outline-offset:3px; }
   .step.is-out{ color:var(--gl-ink); border-color:#8C93A0; } .step.is-out .step__desc{ color:var(--gl-body); }
   .step.is-out .step__tier i{ background:var(--tc); } .step--circle.is-out{ background:#E9EDF4; }
   /* arrow to the next step */
-  .step::after{ content:""; position:absolute; left:50%; top:calc(100% + 8px); width:20px; height:20px; transform:translateX(-50%);
+  .step.has-next:not(.is-sel)::after{ content:""; position:absolute; left:50%; top:calc(100% + 8px); width:20px; height:20px; transform:translateX(-50%);
     background:var(--t1); clip-path:polygon(38% 0,62% 0,62% 45%,100% 45%,50% 100%,0 45%,38% 45%); }
-  .step[data-key="diagnostic"]::after{ background:var(--t3); }
-  .step[data-key="intervention"]::after{ background:var(--t3); clip-path:polygon(50% 0,100% 38%,64% 38%,64% 62%,100% 62%,50% 100%,0 62%,36% 62%,36% 38%,0 38%); }
-  .step[data-key="flex"]::after,.step[data-key="program"]::after,.step[data-key="progress"]::after,.step.is-sel::after{ display:none; }
-  .step[data-key="program"],.step[data-key="progress"]{ margin-bottom:0; }
-  .step[data-key="flex"]{ margin-bottom:14px; }
+  .step.has-next[data-next="2"]:not(.is-sel)::after{ background:var(--t2); } .step.has-next[data-next="3"]:not(.is-sel)::after{ background:var(--t3); }
+  .step.has-next.is-two-way:not(.is-sel)::after{ clip-path:polygon(50% 0,100% 38%,64% 38%,64% 62%,100% 62%,50% 100%,0 62%,36% 62%,36% 38%,0 38%); }
   .info.is-open{ margin-top:20px; flex-direction:column; gap:14px; min-height:0; padding:18px 20px; }
-  .map .info.is-open{ margin:-22px 0 22px; } .map .step[data-key="flex"] + .info.is-open{ margin-top:-2px; }
-  .map .step[data-key="program"] + .info.is-open,.map .step[data-key="progress"] + .info.is-open{ margin-top:12px; }
+  .map .info.is-open{ margin:-2px 0 22px; } .map .has-next + .info.is-open{ margin-top:-22px; }
   .info__main,.info__col{ flex:none; max-width:none; }
   .info__link{ min-height:40px; } .info__clear{ margin-left:0; min-height:40px; }
 }
 @media (max-width:760px){
   .a-shell{ padding:0 16px; } .a-h2{ font-size:30px; line-height:1.12; } .a-lede{ font-size:16px; line-height:1.5; }
-  .tool{ padding:16px; } .seg{ display:flex; } .seg button{ flex:1; padding:10px 8px; } .tool__bar > .seg{ width:100%; }
+  .tool{ padding:16px; } .filter{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .filter button{ padding:8px 12px; gap:9px; border-radius:16px; font-size:13.5px; } .filter b{ display:block; font-size:14.5px; }
+  .filter i{ width:10px; height:10px; border-radius:50%; }
 }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none !important; transition:none !important; } }
