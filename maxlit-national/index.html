@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAXLiteracy | Benchmark Education</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="vendor/animate.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/final.css?v=nat-7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ══════════ BEC header ══════════ -->
+<header class="bec" role="banner">
+  <div class="bec-util">
+    <ul class="bec-brands" aria-label="Benchmark brands">
+      <li class="is-on"><img src="assets/fig/dot-blue.svg" alt="" width="7" height="7">Benchmark Education</li>
+      <li><img src="assets/fig/dot-grey.svg" alt="" width="7" height="7">Newmark Learning</li>
+      <li><img src="assets/fig/dot-grey.svg" alt="" width="7" height="7">Reycraft Books</li>
+    </ul>
+    <div class="bec-acct">
+      <a href="#"><i class="fa-regular fa-user fi fi--icon-user" aria-hidden="true"></i>Account</a>
+      <a href="#"><i class="fa-solid fa-cart-shopping fi fi--icon-cart" aria-hidden="true"></i>My Cart</a>
+    </div>
+  </div>
+  <div class="bec-logobar">
+    <button class="bec-menubtn" id="becMenuBtn" type="button" aria-expanded="false" aria-controls="becNav" aria-label="Benchmark menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    <a href="#" class="bec-logo"><img src="assets/fig/bec-logo.png" alt="Benchmark Education" width="256" height="50"></a>
+    <form class="bec-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="becq">Search</label>
+      <input id="becq" type="search" placeholder="Search by title, author, keywords, or ISBN">
+      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass fi fi--icon-search" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  <nav class="bec-nav" id="becNav" aria-label="Benchmark Education">
+    <a href="#">Core<i class="fa-solid fa-chevron-down fi fi--icon-chev" aria-hidden="true"></i></a>
+    <a href="#">Supplemental<i class="fa-solid fa-chevron-down fi fi--icon-chev" aria-hidden="true"></i></a>
+    <a href="#">Multilingual<i class="fa-solid fa-chevron-down fi fi--icon-chev" aria-hidden="true"></i></a>
+    <a href="#">Professional Learning<i class="fa-solid fa-chevron-down fi fi--icon-chev" aria-hidden="true"></i></a>
+    <a href="#">Series by Name</a>
+    <a href="#">Research<i class="fa-solid fa-chevron-down fi fi--icon-chev" aria-hidden="true"></i></a>
+  </nav>
+  <nav class="bec-crumb" aria-label="Breadcrumb">
+    <a href="#">Home</a><span aria-hidden="true">/</span><b aria-current="page">MaxLiteracy</b>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ══════════ 01 Hero ══════════ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="shell hero__grid">
+    <div class="hero__copy">
+      <div class="hero__brand hero-up">
+        <img class="hero__logo" src="assets/fig/maxlit-logo.png" alt="MAXLiteracy and MÁXbilingüe" width="360" height="38">
+        <img class="hero__seal" src="assets/fig/jhu-essa-tier4.png" alt="Johns Hopkins School of Education, Center for Research and Reform in Education: MAXLiteracy meets ESSA Tier 4" width="537" height="594">
+      </div>
+      <div class="hero__title hero-up">
+        <h1 id="heroTitle" class="ml10">All Means All</h1>
+        <p class="hero__lead">The Science of Reading<br>for Every&nbsp;Learner</p>
+        <p class="hero__sub">A New PreK&#8211;6 Literacy System That Reimagines the Classroom Experience for Student and Teacher&nbsp;Success</p>
+      </div>
+      <button class="hero__teaser hero-up" type="button" id="heroPlayMini" aria-haspopup="dialog" aria-label="Watch the Video">
+        <span class="hero__teaser__thumb"><img src="assets/fig/hero-img.jpg" alt="" loading="lazy"><span class="hero__teaser__play"><i class="fa-solid fa-play fi fi--icon-play" aria-hidden="true"></i></span></span>
+        <span class="hero__teaser__txt"><b>Watch the Video</b></span>
+        <i class="fa-solid fa-chevron-right hero__teaser__go" aria-hidden="true"></i>
+      </button>
+      <p class="lede hero-up">MAXLiteracy and MÁXbilingüe connect explicit foundational literacy, knowledge building, language development, writing, assessment, MTSS, and biliteracy so that every learner can access ambitious grade-level learning and grow as a reader, writer, thinker, and communicator.</p>
+      <p class="hero__bold hero-up">MAXLiteracy and MÁXbilingüe have been designed for real classrooms and real teacher decisions, and to give every learner the opportunity to soar.</p>
+    </div>
+    <div class="hero__side">
+      <div class="hero__media wow animate__fadeIn" id="heroMedia" data-hero-wistia="v34esu6nbl">
+        <div class="hero__video" id="heroVideo" hidden></div>
+        <button class="play" type="button" id="heroPlay" aria-label="Watch the Video" aria-haspopup="dialog"><i class="fa-solid fa-play fi fi--icon-play" aria-hidden="true"></i></button>
+      </div>
+      <div class="hero__below">
+        <ul class="promises">
+          <li class="hero-up"><span class="promise__ic"><i class="fa-solid fa-book-open-reader fi fi--icon-reader" aria-hidden="true"></i></span>Every student deserves to feel successful as a reader, writer, and thinker.</li>
+          <li class="hero-up"><span class="promise__ic"><i class="fa-solid fa-chalkboard-user fi fi--icon-board" aria-hidden="true"></i></span>Every teacher deserves materials that are structured, interactive, responsive, and usable.</li>
+        </ul>
+        <div class="hero__cta hero-up">
+          <p>Request Review Access, Schedule a Walkthrough, or Start a Pilot Conversation!</p>
+          <a class="btn" href="#s11-closing">CONNECT WITH&nbsp;US <i class="fa-solid fa-arrow-right fi fi--icon-arrow" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- ══════════ On this page ══════════ -->
+<div class="mmast"><img src="assets/fig/maxlit-logo.png" alt="MAXLiteracy and MÁXbilingüe" width="360" height="38"></div>
+<nav class="spynav" id="spynav" aria-label="On this page">
+  <div class="spynav__bar">
+    <button class="spynav__toggle" type="button" aria-expanded="false" aria-controls="spynavMenu">
+      <span class="spynav__burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="spynav__current" id="spynavCurrent">Connected System</span>
+    </button>
+    <a href="#s11-closing" class="spynav__mcta" aria-label="Connect with Us"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+  </div>
+  <div class="spynav__in" id="spynavMenu">
+    <a href="#s02-pov">Connected System</a>
+    <a href="#s03-all">Evidence-Based Core Instruction</a>
+    <a href="#s04-mtss">MTSS</a>
+    <a href="#s06-lessons">Daily <br>Lessons</a>
+    <a href="#s07-alignment">Knowledge Building</a>
+    <a href="#s08-usability">Print/Tech Flexibility</a>
+    <a href="#s09-bilingue">MÁXbilingüe</a>
+    <a href="#s05-experts">Experts</a>
+    <a href="#s11-closing" class="spynav__cta"><i class="fa-solid fa-envelope fi fi--icon-mail" aria-hidden="true"></i>Connect with Us</a>
+  </div>
+</nav>
+
+<!-- ══════════ 02 POV ══════════ -->
+<section id="s02-pov" class="band band--bird" aria-labelledby="h02">
+  <div class="shell">
+    <div class="head wow animate__fadeIn">
+      <h2 id="h02" class="h2">One Connected System for Every Literacy Role</h2>
+      <p class="sub">Different Roles. Shared Responsibility. One Coherent Path for Every Learner.</p>
+    </div>
+    <div class="aud">
+      <article class="card wow animate__fadeIn"><img class="card__img" src="assets/people/aud-district-leaders.jpg?v=1790605684" alt="School leaders meeting together in a staff room" loading="lazy"><div class="card__body"><h3 class="h3">District Leaders</h3><p>Count on one unified MTSS framework bridging instruction and assessment to track and support student growth and mastery.</p></div></article>
+      <article class="card wow animate__fadeIn" data-wow-delay=".06s"><img class="card__img" src="assets/people/aud-teachers.jpg" alt="Teacher working with two students at their desks" loading="lazy"><div class="card__body"><h3 class="h3">Teachers</h3><p>Experience daily usability with streamlined planning, built-in scaffolds, and instruction that truly fits your ELA block.</p></div></article>
+      <article class="card wow animate__fadeIn" data-wow-delay=".12s"><img class="card__img" src="assets/people/aud-reading-coaches.jpg" alt="Educator guiding a small group of students" loading="lazy"><div class="card__body"><h3 class="h3">Reading Coaches</h3><p>Accurately monitor progress through multiple measures for appropriate groupings and tiered supports that accelerate learning.</p></div></article>
+      <article class="card wow animate__fadeIn" data-wow-delay=".18s"><img class="card__img" src="assets/people/aud-eld-specialists.jpg" alt="Teacher reading a book with a group of children" loading="lazy"><div class="card__body"><h3 class="h3">ELD Specialists</h3><p>Connect language development to core ELA content through explicit Tier 1 instruction and tight coherence between core ELA and Integrated ELD that centers multilingual learners in the instruction.</p></div></article>
+      <article class="card wow animate__fadeIn" data-wow-delay=".24s"><img class="card__img" src="assets/people/aud-biliteracy-educators.jpg" alt="Teacher reading with a student at her desk" loading="lazy"><div class="card__body"><h3 class="h3">Biliteracy Educators</h3><p>Experience the first-ever integrated program for biliteracy, with Spanish and English combined in a single Teacher’s Edition that provides embedded support for multiple allocation models.</p></div></article>
+      <article class="card wow animate__fadeIn" data-wow-delay=".30s"><img class="card__img" src="assets/people/aud-sped-mtss-leaders.jpg?v=2" alt="A student signing with a teacher in a classroom" loading="lazy"><div class="card__body"><h3 class="h3">Special Education &amp; MTSS Leaders</h3><p>Connect grade-level core instruction, accessibility, diagnostic evidence, targeted support, progress monitoring, intervention, acceleration, and extension within one instructional system.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 All Means All ══════════ -->
+<section id="s03-all" class="band band--bird band--tint" aria-labelledby="h03">
+  <div class="shell">
+    <div class="head wow animate__fadeIn">
+      <h2 id="h03" class="h2">Evidence-Based Core Instruction for Every Learner</h2>
+      <p class="sub">High-Quality Core Instruction Designed to Provide Universal Access to Grade-Level Learning</p>
+      <p class="lede">The collaborative core instruction in MAXLiteracy elevates Tier 1 to the benefit of all students. MAX combines explicit, evidence-based literacy instruction with UDL, embedded ACCESS and EXTEND supports, language development, and responsive teaching&#8202;&#8212;&#8202;so every learner remains connected to ambitious grade-level knowledge, reading, discussion, and writing.</p>
+    </div>
+    <ul class="pillar-tiles">
+        <li><h3>Strong Foundations</h3><p>Explicit • Systematic • Connected</p></li>
+        <li><h3>Knowledge &amp; Language</h3><p>Build • Discuss • Understand</p></li>
+        <li><h3>Writing</h3><p>Explain • Analyze • Communicate</p></li>
+        <li><h3>UDL &amp; Accessibility</h3><p>Engage • Access • Demonstrate</p></li>
+        <li><h3>ELD &amp; Biliteracy</h3><p>Develop • Transfer • Connect</p></li>
+        <li><h3>Support, Acceleration &amp; Extension</h3><p>Teach Beyond the Middle</p></li>
+    </ul>
+    <div class="amax">
+      <figure class="quote q-write">
+        <p class="quote__head">Support Should Change.<br>Expectations Should Not.</p>
+        <blockquote>“Students have a civil right to have their needs met in Tier 1 instruction. <br>Our kids can do it.”</blockquote>
+        <figcaption><img src="assets/people/Kareem_Weaver2.jpg" alt="" width="64" height="64"><span><b>Kareem Weaver</b><small>Co-Founder and Executive Director of FULCRUM</small></span></figcaption>
+      </figure>
+      <button class="thumb thumb--kareem wow animate__fadeIn" type="button" data-wistia="6zuebkswpi" aria-label="Play video: Kareem Weaver">
+        <img src="assets/fig/kareem-video-thumb2.jpg" alt="" loading="lazy">
+        <span class="play" aria-hidden="true"><i class="fa-solid fa-play fi"></i></span>
+      </button>
+    </div>
+    <h3 class="learners__head">MAX Supports All Learners Within Tier 1<br>with Multiple Pathways for Access, Challenge, and Growth</h3>
+    <div class="learners">
+      <article class="card lcard wow animate__fadeIn"><img class="card__img" src="assets/people/aud-learners-grade-level.jpg" alt="Three students reading a picture book together" loading="lazy"><div class="card__body"><h3 class="h3">Learners Meeting Grade-Level Expectations</h3><p class="lcard__sub">Build Knowledge. Deepen Thinking. Keep&nbsp;Growing.</p><p>Rich grade-level texts, knowledge building, discussion, writing, independent reading, and ongoing practice help students consolidate learning and continue making&nbsp;progress.</p></div></article>
+      <article class="card lcard wow animate__fadeIn" data-wow-delay=".06s"><img class="card__img" src="assets/people/aud-dyslexia-teacher-student.jpg" alt="Teacher reading a book one-to-one with a student" loading="lazy"><div class="card__body"><h3 class="h3">Students with Dyslexia &amp; Reading Difficulties</h3><p class="lcard__sub">Explicit Instruction. Accessible Pathways. Continued Grade-Level Learning.</p><p>Systematic foundational instruction, cumulative practice, word study, fluency, morphology, NOAH Texts, and targeted support help address specific barriers while preserving access to meaningful grade-level learning.</p></div></article>
+      <article class="card lcard wow animate__fadeIn" data-wow-delay=".12s"><img class="card__img" src="assets/people/aud-students-with-disabilities.jpg" alt="Student in a wheelchair working at a classroom desk" loading="lazy"><div class="card__body"><h3 class="h3">Students with Disabilities</h3><p class="lcard__sub">Access Without Lowering the Destination</p><p>Universal Design for Learning, ACCESS supports, embedded scaffolds, modeling, multiple means of engagement and expression, and targeted support help students participate in core&nbsp;learning.</p></div></article>
+      <article class="card lcard wow animate__fadeIn" data-wow-delay=".18s"><img class="card__img" src="assets/people/aud-advanced-learners.jpg" alt="Two students examining a specimen through a microscope" loading="lazy"><div class="card__body"><h3 class="h3">Advanced Learners</h3><p class="lcard__sub">Greater Depth. Complexity. Independence.</p><p>EXTEND supports, challenge texts, deeper inquiry, research, analysis, accelerated application, and greater independence keep advanced learners&nbsp;growing.</p></div></article>
+      <article class="card lcard wow animate__fadeIn" data-wow-delay=".24s"><img class="card__img" src="assets/people/aud-multilingual-student-group2.jpg" alt="A diverse group of smiling students" loading="lazy"><div class="card__body"><h3 class="h3">Multilingual &amp; Biliteracy Learners</h3><p class="lcard__sub">Language Development Without Leaving Grade-Level&nbsp;Learning</p><p>Biliteracy supports, vocabulary, oral language, cross-linguistic connections, and ELD connect students to the same knowledge and literacy journey.</p></div></article>
+      <article class="card lcard wow animate__fadeIn" data-wow-delay=".30s"><img class="card__img" src="assets/people/aud-building-toward-grade-level.jpg" alt="Teacher leaning in to support a small group of students writing" loading="lazy"><div class="card__body"><h3 class="h3">Learners Building Toward Grade-Level Expectations</h3><p class="lcard__sub">Target What Is Needed. Preserve Access to What&nbsp;Matters.</p><p>Assessment, flexible grouping, WINN, additional practice, intervention, and progress monitoring address specific needs while keeping students connected to grade-level knowledge and&nbsp;learning.</p></div></article>
+    </div>
+    <div class="podcast wow animate__fadeIn">
+      <a class="podcast__artlink" href="https://www.benchmarkeducation.com/all-means-all-podcast#podcasts" aria-label="Listen to the All Means All podcast"><img class="podcast__art" src="assets/fig/podcast-cover.jpg" alt="All Means All: The Science of Reading for Every Learner podcast cover art" width="220" height="220" loading="lazy"></a>
+      <div class="podcast__txt">
+        <h3 class="h3 h3--lg">All Means All: The Science of Reading for Every Learner</h3>
+        <p>What does “All Means All” look like in the classroom? Explore the science of reading, phonics, knowledge building, writing, and biliteracy through research-informed conversations connecting evidence to everyday teaching.</p>
+        <p>Created for teachers, literacy leaders, and school and district administrators, each episode offers practical ideas for supporting diverse learners.</p>
+      </div>
+      <div class="podcast__host">
+        <div class="person"><img src="assets/people/Wiley_Blevins.jpg" alt="" width="64" height="64"><span><b>Wiley Blevins, Ed.D.</b><small>Children’s Author and Early Reading Specialist</small></span></div>
+        <a class="linkline" href="https://www.benchmarkeducation.com/all-means-all-podcast#podcasts">Crossing the Decoding Threshold <i class="fa-solid fa-chevron-right fi fi--icon-chevron-right" aria-hidden="true"></i></a>
+        <a class="btn btn--podcast" href="https://www.benchmarkeducation.com/all-means-all-podcast#podcasts"><i class="fa-solid fa-headphones fi fi--icon-headphones" aria-hidden="true"></i>All Episodes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 MTSS ══════════ -->
+<section id="s04-mtss" class="band band--bird" aria-labelledby="h04">
+  <div class="shell">
+    <div class="head wow animate__fadeIn">
+      <h2 id="h04" class="h2 h2--tight">One Unified MTSS Framework</h2>
+      <p class="sub sub--sm">Instruction and Assessment in <br>One Seamless Continuum of Support</p>
+      <p class="lede">Assessment should do more than produce data. MAX Assessment connects evidence to instructional decisions, flexible grouping, WINN support, and progress monitoring so that teachers know what students need next.</p>
+    </div>
+    <div class="mtss-cta">
+      <p class="pull wow animate__fadeIn">Cohesive, connected instruction accelerates growth and keeps students <br>on the path to Tier 1 proficiency.</p>
+      <!-- MTSS brochure button hidden until there is a national brochure
+      <div class="more wow animate__fadeIn">
+        <a class="btn" href="https://site-marketing-sites.s3.us-east-1.amazonaws.com/maxliteracy/flipbooks/mtss/index.html#page=1" target="_blank" rel="noopener">Learn More <i class="fa-solid fa-arrow-right fi fi--icon-arrow" aria-hidden="true"></i></a>
+        <p>Learn More About the Operational Steps <br>That Bridge Instruction and Assessment</p>
+      </div>
+      -->
+    </div>
+    <div class="pillars">
+      <div class="pillar wow animate__fadeIn"><p class="pillar__step">SCREEN</p><h3 class="h3 pillar__name">Screening Assessments</h3><ul class="checks">
+        <li>Valid and reliable K–6 data identifies students at risk.</li>
+        <li>MAX screener data is used at Grades 3-6.</li>
+        <li>Fall, winter, and spring measures allow growth monitoring throughout the year.</li></ul></div>
+      <i class="flow-arrow" aria-hidden="true"></i>
+      <div class="pillar wow animate__fadeIn" data-wow-delay=".06s"><p class="pillar__step">IDENTIFY</p><h3 class="h3 pillar__name">Diagnostic Assessments</h3><ul class="checks">
+        <li>Actionable data guides targeted instruction, grouping, and support toward Tier 1 proficiency.</li>
+        <li>Lesson recommendations and student grouping suggestions are provided.</li></ul></div>
+      <i class="flow-arrow" aria-hidden="true"></i>
+      <div class="pillar wow animate__fadeIn" data-wow-delay=".12s"><p class="pillar__step">RESPOND</p><h3 class="h3 pillar__name">Pathways</h3><ul class="checks">
+        <li>Inclusive Tier 1 Collaborative Core™ instruction provides built-in instructional scaffolds that help you teach beyond the middle.</li>
+        <li>MAXLanguage™ strengthens language development alongside core instruction to support Tier 1 proficiency.</li>
+        <li>WINN Time™ instruction provides data-driven, built-in Tier 2 and 3 supports.</li></ul></div>
+      <i class="flow-arrow" aria-hidden="true"></i>
+      <div class="pillar pillar--tint wow animate__fadeIn" data-wow-delay=".18s"><p class="pillar__step">MONITOR &amp; ADJUST</p><h3 class="h3 pillar__name">Progress Monitoring</h3>
+        <p class="pillar__p">MAXLiteracy and MÁXbilingüe provide data you can count on, connecting assessments to immediate instructional recommendations and resources for an accurate view of student progress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 06 Lessons ══════════ -->
+<section id="s06-lessons" class="band band--tint" aria-labelledby="h06">
+  <div class="shell">
+    <div class="split">
+      <div class="split__l wow animate__fadeIn">
+        <h2 id="h06" class="h2">Daily, Interrelated Literacy Instruction&#8202;&#8212;&#8202;Built on the Science of Reading</h2>
+        <p class="sub">Strong Foundations Create Access. Knowledge Gives Reading Purpose. Writing Makes Learning Visible.</p>
+        <p class="lede">Foundational literacy, knowledge building, language, reading, discussion, and writing work together everyday, not as disconnected blocks.</p>
+      </div>
+      <figure class="split__r pyramid">
+        <div class="coh" role="img" aria-label="Graphic: Knowledge Building at the center, surrounded by Read to Build Knowledge, Write to Build Understanding, and Foundational Skills, Word Study, and Fluency, with assessment throughout, supported by English Language Development, Professional Development, and Universal Design for Learning.">
+          <img class="coh__layer coh__layer--circle" style="--layer-delay:1.2s" src="assets/coherence/0.png" alt="">
+          <img class="coh__layer coh__layer--words" style="--layer-delay:2s" src="assets/coherence/1.png" alt="">
+          <img class="coh__layer" style="--layer-delay:.8s" src="assets/coherence/2-wbu-blue.png" alt="">
+          <img class="coh__layer" style="--layer-delay:.4s" src="assets/coherence/3.png" alt="">
+          <img class="coh__layer" style="--layer-delay:0s" src="assets/coherence/4.png" alt="">
+        </div>
+        <figcaption class="pyramid__note">All lessons are rooted in the Science of Reading.</figcaption>
+      </figure>
+    </div>
+    <div class="lessons">
+      <article class="card wow animate__fadeIn">
+        <button class="vthumb" type="button" data-wistia="lo5p1j173l" aria-label="Play video: Wiley Blevins on foundational skills"><span class="vthumb__img"><img src="assets/fig/vid-blevins.jpg?v=1790531870" alt=""></span><span class="play"><i class="fa-solid fa-play fi fi--icon-play" aria-hidden="true"></i></span></button>
+        <div class="card__body"><h3 class="h3">Foundational Literacy Creates Access</h3><p class="card__who">Wiley Blevins, Ed.D.</p><p>Explicit, systematic phonological awareness, phonics, encoding, fluency, morphology, and connected text help students develop accurate, increasingly automatic reading.</p></div>
+      </article>
+      <article class="card wow animate__fadeIn" data-wow-delay=".08s">
+        <button class="vthumb" type="button" data-wistia="e8fggyud50" aria-label="Play video: Tanji Reed Marshall on reading to build knowledge"><span class="vthumb__img"><img src="assets/fig/vid-marshall.jpg?v=1790531522" alt=""></span><span class="play"><i class="fa-solid fa-play fi fi--icon-play" aria-hidden="true"></i></span></button>
+        <div class="card__body"><h3 class="h3">Reading Builds Knowledge</h3><p class="card__who">Tanji Reed Marshall, Ph.D.</p><p>Develop background knowledge and vocabulary through rich, high-quality texts across content areas.</p></div>
+      </article>
+      <article class="card wow animate__fadeIn" data-wow-delay=".16s">
+        <button class="vthumb" type="button" data-wistia="0u1kt02icl" aria-label="Play video: Diana Leddy on writing to build understanding"><span class="vthumb__img"><img src="assets/fig/vid-leddy.jpg?v=1790532592" alt=""></span><span class="play"><i class="fa-solid fa-play fi fi--icon-play" aria-hidden="true"></i></span></button>
+        <div class="card__body"><h3 class="h3">Writing Gives Knowledge a Voice</h3><p class="card__who">Diana Leddy, M.Ed.</p><p>Daily writing moves from words and sentences to paragraphs and extended responses, helping students explain, analyze, argue, and communicate what they know.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 07 Alignment ══════════ -->
+<section id="s07-alignment" class="band band--bird" aria-labelledby="h07">
+  <div class="shell">
+    <div class="kb-top">
+      <div class="head wow animate__fadeIn">
+        <h2 id="h07" class="h2">Knowledge That Builds Within and Across Grades</h2>
+        <p class="sub">Texts Leave Students Better Prepared for the Next Text, the Next Task, and the Next Grade</p>
+        <p class="lede">Unit topics align with grade-level content standards and are consistent at every grade, with prior knowledge from one grade directly supporting new knowledge building in subsequent grades.</p>
+      </div>
+      <figure class="kb-video wow animate__fadeIn">
+        <button class="vthumb vthumb--wide vthumb--16x9" type="button" data-wistia="895cfxbmiz" aria-label="Play video: Grade 4 Welcome to a New School Year"><span class="vthumb__img"><img src="assets/fig/vid-welcome-g4.jpg" alt="" loading="lazy"></span><span class="play"><i class="fa-solid fa-play fi" aria-hidden="true"></i></span></button>
+        <figcaption>Welcome videos exist for each grade, PreK&#8211;6.</figcaption>
+      </figure>
+    </div>
+    <iframe class="kp wow animate__fadeIn" id="kpFrame" scrolling="no" src="maxlit-knowledge-path/index.html?embed=1&v=nat-7" title="Knowledge path: unit topics by grade" loading="lazy"></iframe>
+  </div>
+</section>
+
+
+
+<!-- ══════════ 08 Usability ══════════ -->
+<section id="s08-usability" class="band band--tint" aria-labelledby="h08">
+  <div class="shell">
+    <div class="split">
+      <div class="split__l wow animate__fadeIn">
+        <h2 id="h08" class="h2">Print-Rich for Students. Digitally Powerful for Teachers.</h2>
+        <p class="sub">Built for Today’s Classrooms&#8202;&#8212;&#8202;and Flexible as District Needs Evolve</p>
+        <div class="ptv">
+          <div class="ptv__item">
+            <h3 class="h3 h3--lg">Read. Write. Make Thinking Visible.</h3>
+            <p>Students explore full-color texts, annotate their thinking, practice foundational skills, and write about what they learn in print materials designed for active participation.</p>
+          </div>
+          <div class="ptv__item">
+            <h3 class="h3 h3--lg">Plan with Clarity. Teach with Confidence.</h3>
+            <p>Connected lesson resources and slides help teachers prepare and guide instruction, with print and digital support for daily teaching.</p>
+          </div>
+          <div class="ptv__item">
+            <h3 class="h3 h3--lg">See the Need. Plan the Next Step.</h3>
+            <p>Use assessment insights to inform small groups, plan WINN&#8202;&#8212;&#8202;What I Need Now&#8202;&#8212;&#8202;instruction, and monitor progress.</p>
+          </div>
+        </div>
+        <!-- Print/Tech buttons hidden until marketing sends the two URLs
+        <div class="ptv__cta">
+          <a class="btn" href="#">Explore Student Print Materials <i class="fa-solid fa-arrow-right fi fi--icon-arrow" aria-hidden="true"></i></a>
+          <a class="btn btn--line" href="#">See the Teacher Tools in Action <i class="fa-solid fa-arrow-right fi fi--icon-arrow" aria-hidden="true"></i></a>
+        </div>
+        -->
+      </div>
+      <div class="split__r ptx wow animate__fadeIn">
+        <figure class="ptx__set">
+          <div class="ptx__row">
+            <img class="ptx__cover" src="assets/covers/maxlit-se-g1-u2-cover.jpg" alt="My MAX Book student edition, Grade 1, Unit 2 cover: Living Things Grow and Survive" width="633" height="820" loading="lazy">
+            <span class="ptx__book"><img class="ptx__spread" src="assets/covers/maxlit-se-g1-u2-spread-writing.jpg" alt="Student book spread, pages 30 and 31: Plan It boxes for drawing or writing ideas, and Write It lines for writing a story about a tree" width="1400" height="906" loading="lazy"></span>
+          </div>
+          <figcaption>Student MAX Book</figcaption>
+        </figure>
+        <figure class="ptx__set">
+          <div class="ptx__row">
+            <img class="ptx__cover" src="assets/covers/maxlit-te-g1-u2-cover-national.webp" alt="MAXLiteracy Teacher&#8217;s Edition, Grade 1, Unit 2 cover: Living Things Grow and Survive" width="643" height="820" loading="lazy">
+            <img class="ptx__wide ptx__wide--screen" src="assets/fig/bu-library-tk6-2-national.webp" alt="Benchmark Universe resource library for MAXLiteracy, with grade and unit filters" width="1426" height="1044" loading="lazy">
+          </div>
+          <figcaption>Teacher Edition + Benchmark Universe, PreK&#8211;6</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="vrow">
+      <button class="vthumb vthumb--wide vthumb--16x9 wow animate__fadeIn" type="button" data-wistia="8i2n0jz5to" aria-label="Play “Get Ready!” video"><span class="vthumb__img"><img src="assets/fig/vid-getready.jpg?v=1790605126" alt=""></span><span class="play"><i class="fa-solid fa-play fi" aria-hidden="true"></i></span></button>
+      <p class="vrow__t q-blur">“Get Ready!” videos for each unit provide a springboard for planning by introducing teachers to the essential question, knowledge goals, texts, skills, and tasks that lead to the unit's enduring understanding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 09 MÁXbilingüe ══════════ -->
+<section id="s09-bilingue" class="band" aria-labelledby="h09">
+  <div class="shell">
+    <div class="bil-split">
+      <div class="bil-split__l">
+        <div class="head wow animate__fadeIn">
+      <h2 id="h09" class="h2">Built for Biliteracy. Not Translated English Language Arts.</h2>
+      <p class="sub">MÁXbilingüe fue diseñado desde el inicio para salones de inmersión bilingüe, no como una adaptación de un programa desarrollado únicamente en inglés.</p>
+      <p class="lede">Spanish and English instruction are intentionally connected through planned language and resource allocation, while the foundational literacy, knowledge building, writing, UDL, assessment, MTSS, and ACCESS and EXTEND supports that define MAX remain part of the biliteracy system.</p>
+        </div>
+        <div class="bil-supports wow animate__fadeIn">
+          <h3 class="h3 h3--lg">Flexible for Your Dual-Language Model</h3>
+          <ul class="chips">
+            <li>Flexible allocation models: 90/10, 80/20, 70/30, 50/50</li>
+            <li>One-way and two-way immersion</li>
+            <li>Team teaching</li>
+            <li>Self-contained classrooms</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bil-split__r">
+        <figure class="cover cover--lg wow animate__fadeIn"><img src="assets/covers/maxbilingue-dl-50-50-g4-u2-cover-national.webp" alt="MÁXbilingüe Teacher Edition, Grade 4, Unit 2, 50/50 model" width="340" height="434" loading="lazy"><figcaption>Teacher Edition</figcaption></figure>
+      </div>
+    </div>
+    <div class="vrow vrow--rev">
+      <blockquote class="vrow__t q-blur">“We have created the next generation of dual language programs&nbsp;&#8211; structured biliteracy, where the architecture itself is going to provide language and resource allocation for the teachers.”<cite>Silvia Dorta-Duque de Reyes, M.A.<span>San Diego State University</span></cite></blockquote>
+      <button class="vthumb vthumb--wide wow animate__fadeIn" type="button" data-wistia="q8n97dz0i2" aria-label="Play video: Silvia and Melissa"><span class="vthumb__img"><img src="assets/fig/vid-silvia-melissa.jpg" alt=""></span><span class="play"><i class="fa-solid fa-play fi" aria-hidden="true"></i></span></button>
+    </div>
+  
+    <div class="bilcards">
+      <article class="bilcard wow animate__fadeIn">
+        <div class="bilcard__covers">
+          <img src="assets/covers/card1-te-50-50-g3-u4-national.webp" alt="MÁXbilingüe Teacher Edition, Grade 3 Unit 4, 50/50 model" loading="lazy">
+          <img src="assets/covers/card1-te-90-10-g2-u6-national.webp" alt="MÁXbilingüe Teacher Edition, Grade 2 Unit 6, 90/10 model" loading="lazy">
+        </div>
+        <h3 class="h3">Language &amp; Resource Allocation</h3>
+        <p class="bilcard__sub">Already Mapped for Dual-Language&nbsp;Classrooms</p>
+        <ul class="checks checks--dot">
+          <li>90/10</li>
+          <li>80/20</li>
+          <li>70/30</li>
+          <li>50/50</li>
+        </ul>
+      </article>
+      <article class="bilcard wow animate__fadeIn">
+        <div class="bilcard__covers">
+          <img src="assets/covers/card2-student-book-en-matter.jpg" alt="Mi Libro MAX Student Book, Matter: States and Changes" loading="lazy">
+          <img src="assets/covers/card2-student-book-sp-la-materia.jpg" alt="Mi Libro MAX, La materia: estados y cambios" loading="lazy">
+        </div>
+        <h3 class="h3">Strategic Cross-Linguistic Connections</h3>
+        <p class="bilcard__sub">Teach What Transfers. Make Differences&nbsp;Explicit.</p>
+        <ul class="checks checks--dot">
+          <li>Transfer</li>
+          <li>Cognates</li>
+          <li>Contrastive analysis</li>
+          <li>Language-specific instruction</li>
+        </ul>
+      </article>
+      <article class="bilcard wow animate__fadeIn">
+        <div class="bilcard__covers bilcard__covers--fan">
+          <img src="assets/covers/card3-gana-g3-national.webp" alt="Tiempo de GANA, Grade 3 teacher guide" loading="lazy">
+          <img src="assets/covers/card3-winn-g3-national.webp" alt="WINN Grade 3 teacher guide" loading="lazy">
+          <img src="assets/covers/card3-topic-anthology-g2-u6-s2.jpg" alt="Spanish topic anthology: Nuestras voces, nuestros votos" loading="lazy">
+        </div>
+        <h3 class="h3">All Means All&#8202;&#8212;&#8202;Across Two Languages</h3>
+        <p class="bilcard__sub">The Same Connected Supports Remain in&nbsp;Place</p>
+        <ul class="checks checks--dot">
+          <li>Foundations</li>
+          <li>Knowledge</li>
+          <li>Writing</li>
+          <li>UDL</li>
+          <li>Assessment/MTSS</li>
+          <li>ACCESS/EXTEND</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 Experts ══════════ -->
+<section id="s05-experts" class="band band--bird band--tint" aria-labelledby="h05">
+  <div class="shell">
+    <div class="head wow animate__fadeIn">
+      <h2 id="h05" class="h2">From Expert Guidance to Everyday Instruction</h2>
+      <p class="sub">Research That Your Students Will Experience in MAX</p>
+      <p class="lede">MAX was developed in collaboration with researchers and practitioners whose expertise is visible in specific instructional routines, student materials, teacher supports, and pathways for learners.</p>
+    </div>
+    <div class="sublabel sublabel--blue wow animate__fadeIn"><h3>Program Consultants</h3><i></i></div>
+    <ul class="people">
+      <li class="pcard wow animate__fadeIn"><img src="assets/people/Peter_Afflerbach.jpg" alt="" width="60" height="60"><span><b>Peter Afflerbach, Ph.D.</b><small>Professor of Education, University of Maryland</small></span></li>
+      <li class="pcard wow animate__fadeIn" data-wow-delay=".05s"><img src="assets/people/Wiley_Blevins.jpg" alt="" width="60" height="60"><span><b>Wiley Blevins, Ed.D.</b><small>Children’s Author and Early Reading Specialist</small></span></li>
+      <li class="pcard wow animate__fadeIn" data-wow-delay=".1s"><img src="assets/people/Gina_Cervetti.jpg" alt="" width="60" height="60"><span><b>Gina Cervetti, Ph.D.</b><small>Professor, University of Michigan</small></span></li>
+      <li class="pcard wow animate__fadeIn"><img src="assets/people/Tanji_Reed_Marshall.jpg" alt="" width="60" height="60"><span><b>Tanji Reed Marshall, Ph.D.</b><small>Liaison Educational Partners</small></span></li>
+      <li class="pcard wow animate__fadeIn" data-wow-delay=".05s"><img src="assets/people/Timothy_Rasinski.jpg" alt="" width="60" height="60"><span><b>Timothy Rasinski, Ph.D.</b><small>Kent State University</small></span></li>
+      <li class="pcard wow animate__fadeIn" data-wow-delay=".1s"><img src="assets/people/Kareem_Weaver.jpg" alt="" width="60" height="60"><span><b>Kareem Weaver</b><small>Co-Founder and Executive Director of FULCRUM</small></span></li>
+      <li class="pcard wow animate__fadeIn"><img src="assets/people/Silvia_Dorta-Duque_de_Reyes.jpg" alt="" width="60" height="60"><span><b>Silvia Dorta-Duque de Reyes, M.A.</b><small>San Diego State University</small></span></li>
+      <li class="pcard wow animate__fadeIn" data-wow-delay=".05s"><img src="assets/people/Diana_Leddy.jpg" alt="" width="60" height="60"><span><b>Diana Leddy, M.Ed.</b><small>Writing Consultant, Co-Founder of the Vermont Writing Collaborative</small></span></li>
+      <li class="pcard wow animate__fadeIn" data-wow-delay=".1s"><img src="assets/people/David_Liben.jpg" alt="" width="60" height="60"><span><b>David Liben</b><small>Nationally Recognized Reading Expert</small></span></li>
+    </ul>
+    <div class="duo">
+      <div class="duo__rev">
+        <div class="sublabel sublabel--blue wow animate__fadeIn"><h3>Additional Reviewers</h3><i></i></div>
+        <div class="panel wow animate__fadeIn">
+          <ul class="rev">
+            <li><b>Kate Crist, M.Ed.</b><small>University of San Francisco</small></li>
+            <li><b>Victoria Pina-Mendoza, M.Ed.</b><small>California State University</small></li>
+            <li><b>Jorge Cuevas Antillón, M.Ed.</b><small>University of California, Los Angeles</small></li>
+            <li><b>Daniel Riskin, Ph.D.</b><small>Cornell University</small></li>
+            <li><b>Eida Del Risco</b><small>University of Havana</small></li>
+            <li><b>Deanna StandingCloud</b><small>University of Minnesota</small></li>
+            <li><b>Stephen DelVecchio, M.S.</b><small>Polytechnic University</small></li>
+            <li><b>Bunkong Tuon, Ph.D.</b><small>University of Massachussetts</small></li>
+            <li><b>Jill Kerper Mora, Ed.D.</b><small>University of Houston</small></li>
+            <li><b>Anne Walker, M.A., M.Ed</b><small>Ashland University</small></li>
+          </ul>
+          <div class="rev__org"><b>Disability Equality in Education</b><small>disabilityequalityeducation.org</small></div>
+        </div>
+      </div>
+      <div class="duo__orgs">
+        <div class="sublabel sublabel--blue wow animate__fadeIn"><h3>Consulting Organizations</h3><i></i></div>
+        <ul class="orgs">
+          <li class="org wow animate__fadeIn"><span class="org__logo"><img src="assets/fig/logo-sap.png" alt="Student Achievement Partners logo" width="125" height="44"></span><span class="org__t"><b>Student Achievement Partners</b><q>We offer expert guidance and tools to make high-quality literacy and math instruction a reality for all students.</q><a href="https://learnwithsap.org" target="_blank" rel="noopener">learnwithsap.org</a></span></li>
+          <li class="org wow animate__fadeIn" data-wow-delay=".06s"><span class="org__logo"><img src="assets/fig/logo-elsf.png" alt="English Learners Success Forum logo" width="125" height="56"></span><span class="org__t"><b>English Learners Success Forum (ELSF)</b><q>We believe every multilingual student can thrive academically.</q><a href="https://elsuccessforum.org" target="_blank" rel="noopener">elsuccessforum.org</a></span></li>
+          <li class="org wow animate__fadeIn" data-wow-delay=".12s"><span class="org__logo"><img src="assets/fig/logo-wested.png" alt="WestEd logo" width="125" height="21"></span><span class="org__t"><b>WestEd</b><q>We generate knowledge and apply evidence and expertise to improve policies, systems, and practices.</q><a href="https://wested.org" target="_blank" rel="noopener">wested.org</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 11 Closing ══════════ -->
+<section id="s11-closing" class="band" aria-labelledby="h11">
+  <div class="shell close">
+    <div class="close__copy wow animate__fadeIn">
+      <p class="close__eyebrow">CONNECT WITH US</p>
+      <h2 id="h11" class="h2">See MAX in Action in Your District!</h2>
+      <p class="lede">Explore a new literacy system designed to connect strong foundations, knowledge, writing, language, assessment, and responsive support for every learner.</p>
+      <p class="lede close__cta">Request Review Access, Schedule a Walkthrough, <br>or Start a Pilot Conversation!</p>
+    </div>
+    <div class="form form--hs wow animate__fadeIn" aria-label="Contact form">
+      <div id="hsForm" class="hsform"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════ BEC footer ══════════ -->
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__follow"><b>Follow Us</b>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+      <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+      <b>#BEC</b></div>
+    <form class="foot__news" onsubmit="return false"><label for="newsEmail">Sign up for news and special offers!</label><span><input id="newsEmail" type="email" placeholder="Enter your email"><button type="submit">SIGN UP</button></span></form>
+  </div>
+  <div class="foot__links">
+    <div><h2>About Us</h2><a href="#">About Benchmark Education</a><a href="#">Advisory Board</a><a href="#">Careers</a><a href="#">Newsroom</a><a href="#">Award Recognition</a></div>
+    <div><h2>Our Brands</h2><a href="#">Benchmark Education</a><a href="#">Newmark Learning</a><a href="#">Reycraft Books</a><a href="#">Benchmark Universe</a></div>
+    <div><h2>Customer Service</h2><a href="#">Contact Us</a><a href="#">Order FAQ</a><a href="#">My Account</a><a href="#">Find a Rep</a><a href="#">Request a Catalog</a><a href="#">Returns</a><a href="#">Permissions</a></div>
+    <div><h2>Resources</h2><a href="#">Research</a><a href="#">Benchmark Blog</a><a href="#">Knowledge Hub</a><a href="#">On-Demand Webinar Archive</a><a href="#">Success Stories &amp; White Papers</a><a href="#">Teachers Talk Shop Podcast</a><a href="#">Virtual Catalogs</a></div>
+  </div>
+  <div class="foot__legal"><span>Copyright 2026 Benchmark Education Company LLC</span><span><a href="#">Your Privacy Choices</a><i>|</i><a href="#">Privacy Policy</a><i>|</i><a href="#">Terms of Use</a></span></div>
+</footer>
+
+<!-- Wistia pop-up (video cards) -->
+<dialog class="vmodal" id="vmodal" aria-label="Video">
+  <button class="vmodal__x" type="button" aria-label="Close video"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <div class="vmodal__frame"><iframe id="vmodalFrame" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</dialog>
+
+<script src="vendor/wow.min.js"></script>
+<script src="js/final.js?v=nat-7"></script>
+<!-- HubSpot contact form -->
+<script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
+<script>
+  if (window.hbspt) hbspt.forms.create({
+    portalId: "44286982",
+    formId: "5a155afc-fa02-404d-9abc-31f95c223bb2",
+    region: "na1",
+    target: "#hsForm",
+    onFormReady: function($form){ if (window.maxlitHSReady) window.maxlitHSReady($form); }
+  });
+</script>
+</body>
+</html>
