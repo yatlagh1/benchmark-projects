@@ -1081,5 +1081,8 @@ button.thumb:hover > img{transform:scale(1.04)}
   .hero__copy > .eyebrow{ margin-bottom:-10px; }
 }
 
-/* one-line logo: centre it against the seal */
-@media (min-width:1001px){ .hero__brand .hero__logo{ align-self:center; } }
+/* desktop: the seal sits beside the headline, at the right of the copy column */
+@media (min-width:1001px){
+  .hero__brand{ position:relative; z-index:1; padding-top:16px; }
+  .hero__seal{ position:absolute; right:12px; top:calc(100% + 34px); margin-bottom:0; }
+}
