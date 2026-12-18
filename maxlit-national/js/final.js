@@ -122,6 +122,14 @@
   dlg.addEventListener('click',e=>{ if(e.target===dlg) closeVideo(); });
   dlg.addEventListener('close',()=>{ fr.src='about:blank'; if(opener) opener.focus(); });
 
+  /* ---------- Hero shield: click to enlarge ---------- */
+  const sealBtn=document.getElementById('sealOpen'), sealDlg=document.getElementById('sealModal');
+  if(sealBtn && sealDlg){
+    sealBtn.addEventListener('click',()=>sealDlg.showModal());
+    sealDlg.querySelector('.vmodal__x').addEventListener('click',()=>sealDlg.close());
+    sealDlg.addEventListener('click',e=>{ if(e.target===sealDlg) sealDlg.close(); });
+  }
+
   /* ---------- Hero teaser: autoplays muted on a loop; clicking it opens the full video in the pop-up ---------- */
   const media=document.getElementById('heroMedia'), heroBox=document.getElementById('heroVideo'), heroBtn=document.getElementById('heroPlay');
   const HERO=media && media.dataset.heroWistia;

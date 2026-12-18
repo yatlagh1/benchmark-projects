@@ -1086,3 +1086,20 @@ button.thumb:hover > img{transform:scale(1.04)}
   .hero__brand{ position:relative; z-index:1; padding-top:16px; }
   .hero__seal{ position:absolute; right:12px; top:calc(100% + 34px); margin-bottom:0; }
 }
+
+/* shield: fades and shows a zoom icon on rollover or keyboard focus; click opens it large */
+.hero__seal{ aspect-ratio:537/594; padding:0; border:0; border-radius:12px; background:none; box-shadow:none; color:var(--blue); cursor:zoom-in; }
+@media (max-width:1000px){ .hero__seal{ position:relative; } }
+.hero__seal img{ display:block; width:100%; height:100%; transition:opacity .25s ease; }
+.hero__seal__zoom{ position:absolute; left:50%; top:50%; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:#fff; box-shadow:0 6px 18px rgba(0,45,90,.25); opacity:0; transform:translate(-50%,-50%) scale(.85); transition:opacity .25s ease,transform .25s ease; pointer-events:none; }
+.hero__seal__zoom svg{ display:block; width:24px; height:24px; }
+.hero__seal:focus-visible img{ opacity:.35; }
+.hero__seal:focus-visible .hero__seal__zoom{ opacity:1; transform:translate(-50%,-50%); }
+@media (hover:hover){
+  .hero__seal:hover img{ opacity:.35; }
+  .hero__seal:hover .hero__seal__zoom{ opacity:1; transform:translate(-50%,-50%); }
+}
+@media (prefers-reduced-motion:reduce){ .hero__seal img,.hero__seal__zoom{ transition:none; } }
+.vmodal--seal{ width:fit-content; }
+.vmodal__seal{ padding:32px; border-radius:16px; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+.vmodal__seal img{ display:block; width:auto; height:auto; max-width:min(537px,calc(92vw - 64px)); max-height:calc(100vh - 200px); }

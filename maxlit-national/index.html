@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="vendor/animate.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="css/final.css?v=nat-8">
+<link rel="stylesheet" href="css/final.css?v=nat-9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -54,7 +54,10 @@
     <div class="hero__copy">
       <div class="hero__brand hero-up">
         <img class="hero__logo" src="assets/fig/maxlit-logo.png" alt="MAXLiteracy and MÁXbilingüe" width="360" height="38">
-        <img class="hero__seal" src="assets/fig/jhu-essa-tier4.png" alt="Johns Hopkins School of Education, Center for Research and Reform in Education: MAXLiteracy meets ESSA Tier 4" width="537" height="594">
+        <button class="hero__seal" type="button" id="sealOpen" aria-haspopup="dialog" aria-label="Enlarge the badge: Johns Hopkins School of Education, Center for Research and Reform in Education: MAXLiteracy meets ESSA Tier 4">
+          <img src="assets/fig/jhu-essa-tier4.png" alt="" width="537" height="594">
+          <span class="hero__seal__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+        </button>
       </div>
       <div class="hero__title hero-up">
         <h1 id="heroTitle" class="ml10">All Means All</h1>
@@ -474,6 +477,11 @@
     </div>
   </div>
 </section>
+<!-- Badge pop-up (hero shield) -->
+<dialog class="vmodal vmodal--seal" id="sealModal" aria-label="ESSA Tier 4 badge">
+  <button class="vmodal__x" type="button" aria-label="Close badge"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <div class="vmodal__seal"><img src="assets/fig/jhu-essa-tier4.png" alt="Johns Hopkins School of Education, Center for Research and Reform in Education: MAXLiteracy meets ESSA Tier 4" width="537" height="594"></div>
+</dialog>
 </main>
 
 <!-- ══════════ BEC footer ══════════ -->
@@ -505,7 +513,7 @@
 </dialog>
 
 <script src="vendor/wow.min.js"></script>
-<script src="js/final.js?v=nat-7"></script>
+<script src="js/final.js?v=nat-8"></script>
 <!-- HubSpot contact form -->
 <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
 <script>
