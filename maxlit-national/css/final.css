@@ -1103,3 +1103,6 @@ button.thumb:hover > img{transform:scale(1.04)}
 .vmodal--seal{ width:fit-content; }
 .vmodal__seal{ padding:32px; border-radius:16px; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.4); }
 .vmodal__seal img{ display:block; width:auto; height:auto; max-width:min(537px,calc(92vw - 64px)); max-height:calc(100vh - 200px); }
+
+/* EXPERTS: authors promo video replaces the motif, top right (layout shared with Knowledge Building) */
+#s05-experts .head::after{ display:none; }
