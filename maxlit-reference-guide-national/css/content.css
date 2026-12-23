@@ -1,0 +1,1691 @@
+
+/* ===== Content headings (strand color) ===== */
+.ref-guide-content h1 {
+  max-width: 670px;
+  margin-bottom: 40px;
+  color: rgb(var(--strand-rgb));
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-size: 46px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 55.2px;
+}
+
+/* Kicker / pre-title label (e.g. "Key Points" above h1): same look as h2 but not a heading — use <p class="ref-guide-kicker"> */
+.ref-guide-content .ref-guide-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1052px;
+  margin: 0;
+  padding: 0 0 8px;
+  color: var(--body-color);
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 29px;
+}
+
+.ref-guide-content .ref-guide-kicker .ref-guide-kicker-marker,
+.ref-guide-content h2 .ref-guide-h2-marker {
+  flex-shrink: 0;
+  display: block;
+  width: 16px;
+  height: 23px;
+  background-color: rgb(var(--strand-rgb));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 23'%3E%3Cpath fill='black' d='M16 11.5L0 23V0L16 11.5Z'/%3E%3C/svg%3E") no-repeat center;
+  mask-size: contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 23'%3E%3Cpath fill='black' d='M16 11.5L0 23V0L16 11.5Z'/%3E%3C/svg%3E") no-repeat center;
+  -webkit-mask-size: contain;
+}
+
+.ref-guide-content h2 {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 670px;
+  color: var(--body-color);
+  font-size: 26.7px;
+  font-weight: 600;
+  line-height: 29px;
+  gap: 10px;
+  text-wrap: pretty;
+}
+
+/* Template page uses a flat top-level content structure (no .content-block wrappers).
+   Add vertical spacing before top-level H2s via margin (not padding) so H2 internal
+   spacing rules remain unchanged. */
+.ref-guide-content > :not(h2) + h2 {
+  margin-top: 20px;
+}
+
+.ref-guide-content h2 .ref-guide-h2-marker {
+  align-self: flex-start;
+}
+
+/* Fallback when no .ref-guide-h2-marker span is present */
+.ref-guide-content h2::before {
+  content: "";
+  flex-shrink: 0;
+  display: block;
+  width: 16px;
+  height: 23px;
+  background-color: rgb(var(--strand-rgb));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 23'%3E%3Cpath fill='black' d='M16 11.5L0 23V0L16 11.5Z'/%3E%3C/svg%3E") no-repeat center;
+  mask-size: contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 23'%3E%3Cpath fill='black' d='M16 11.5L0 23V0L16 11.5Z'/%3E%3C/svg%3E") no-repeat center;
+  -webkit-mask-size: contain;
+}
+
+.ref-guide-content h2:has(.ref-guide-h2-marker)::before {
+  content: none;
+  display: none;
+}
+
+.ref-guide-content h3 {
+  display: flex;
+  width: 100%;
+  max-width: 1052px;
+  align-items: baseline;
+  color: var(--body-color);
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+
+.ref-guide-content h4 {
+  color: var(--body-color);
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* Duration label (e.g. "(5 MIN.)") — reusable, inline after heading */
+.ref-guide-content .ref-guide-duration {
+  font-family: "VAG Rounded for BEC", "VAGRoundedforBEC", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--body-color);
+  margin-left: 0.5rem;
+  vertical-align: baseline;
+}
+
+/* ===== TRS Body / p 1.5 (16px, 24px line-height) ===== */
+.ref-guide-content p {
+  color: var(--body-color);
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+
+.ref-guide-content p strong,
+.ref-guide-content p b {
+  font-weight: 600;
+  color: var(--body-color);
+}
+
+.ref-guide-content p .body-semibold,
+.ref-guide-content .body-semibold {
+  font-weight: 600;
+  color: var(--body-color);
+}
+
+.ref-guide-content p em,
+.ref-guide-content p i {
+  font-style: italic;
+  color: var(--trs-brand-benchmark);
+}
+
+.ref-guide-content .teacher-talk,
+.ref-guide-content p .teacher-talk {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--trs-brand-benchmark);
+}
+
+.ref-guide-content p strong em,
+.ref-guide-content p strong i,
+.ref-guide-content p b em,
+.ref-guide-content p b i {
+  font-weight: 600;
+  font-style: italic;
+  color: var(--trs-brand-benchmark);
+}
+
+/* ===== Lists ===== */
+.ref-guide-content ul,
+.ref-guide-content ol {
+  font-family: "VAG Rounded for BEC", "VAGRoundedforBEC", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px; /* 150% */
+  color: var(--body-color);
+  margin-left: 0;
+}
+
+.ref-guide-content ul {
+  list-style: disc outside;
+  padding-left: .8em;
+}
+
+.ref-guide-content ul li::marker {
+  color: rgb(var(--strand-rgb));
+}
+
+.ref-guide-content ul li.list-intro {
+  list-style: none;
+  margin-left: -.8em;
+}
+
+.ref-guide-content ul li.list-intro::marker {
+  content: none;
+}
+
+.ref-guide-content ul li,
+.ref-guide-content ol li {
+  margin-bottom: 0.25rem;
+}
+
+.ref-guide-content ol li::marker {
+  color: var(--body-color);
+  font-weight: 400;
+}
+
+/* ===== Strand/lesson type icons (all height 26px) ===== */
+.ref-guide-content .ref-guide-icon {
+  height: 26px;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Assess label (icon only) */
+.ref-guide-content .ref-assess-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Inline resource name (gray box in body text) */
+.ref-guide-content .ref-inline-resource {
+  display: inline;
+  padding: 2px 8px;
+  background: var(--bg-table-header);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--body-color);
+}
+
+/* Callout card (single bordered block) */
+.ref-guide-content .ref-callout-card {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 20px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ref-guide-content .ref-callout-card h3 {
+  margin: 0;
+  padding: 0;
+}
+
+.ref-guide-content .ref-callout-card p,
+.ref-guide-content .ref-callout-card ul {
+  margin: 0;
+}
+
+/* ===== External link (icon + text, same blue) ===== */
+.ref-guide-content a.external-link,
+.ref-guide-content a[target="_blank"],
+.ref-guide-content a.modal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--link-color);
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.ref-guide-content a.external-link:hover,
+.ref-guide-content a.external-link:focus,
+.ref-guide-content a[target="_blank"]:hover,
+.ref-guide-content a[target="_blank"]:focus,
+.ref-guide-content a.modal-link:hover,
+.ref-guide-content a.modal-link:focus {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+.ref-guide-content a.external-link::before,
+.ref-guide-content a[target="_blank"]::before,
+.ref-guide-content a.modal-link::before {
+  content: "";
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  background-color: var(--link-color);
+  mask-size: 13px 13px;
+  -webkit-mask-size: 13px 13px;
+}
+
+.ref-guide-content a.external-link::before,
+.ref-guide-content a[target="_blank"]::before {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='black' d='M1.60333 13C1.16133 13 0.78 12.844 0.468 12.532C0.156 12.22 0 11.8387 0 11.3967V1.60333C0 1.16133 0.156 0.78 0.468 0.468C0.78 0.156 1.16133 0 1.60333 0H6.5V1.60333H1.60333V11.388H11.388V6.49133H12.9913V11.388C12.9913 11.83 12.8353 12.2113 12.5233 12.5233C12.2113 12.8353 11.83 12.9913 11.388 12.9913H1.60333V13ZM5.00933 9.11733L3.89133 7.99933L10.27 1.60333H7.91267V0H13V5.08733H11.3967V2.73L5.00933 9.11733Z'/%3E%3C/svg%3E") no-repeat center;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='black' d='M1.60333 13C1.16133 13 0.78 12.844 0.468 12.532C0.156 12.22 0 11.8387 0 11.3967V1.60333C0 1.16133 0.156 0.78 0.468 0.468C0.78 0.156 1.16133 0 1.60333 0H6.5V1.60333H1.60333V11.388H11.388V6.49133H12.9913V11.388C12.9913 11.83 12.8353 12.2113 12.5233 12.5233C12.2113 12.8353 11.83 12.9913 11.388 12.9913H1.60333V13ZM5.00933 9.11733L3.89133 7.99933L10.27 1.60333H7.91267V0H13V5.08733H11.3967V2.73L5.00933 9.11733Z'/%3E%3C/svg%3E") no-repeat center;
+}
+
+.ref-guide-content a.modal-link::before {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='black' d='M4.36989 10.1497C3.95035 10.1497 3.59239 10.001 3.29601 9.70365C2.99952 9.40631 2.85127 9.04894 2.85127 8.63153V1.51813C2.85127 1.09872 2.99952 0.74082 3.29601 0.444421C3.59239 0.14814 3.95035 0 4.36989 0H11.4814C11.899 0 12.2566 0.14814 12.554 0.444421C12.8513 0.74082 13 1.09872 13 1.51813V8.63153C13 9.04894 12.8513 9.40631 12.554 9.70365C12.2566 10.001 11.899 10.1497 11.4814 10.1497H4.36989ZM4.45856 8.54289H11.3927V1.60677H4.45856V8.54289ZM1.60729 11.3932V13C1.16243 13 0.783334 12.8434 0.470001 12.5302C0.156667 12.2169 0 11.8379 0 11.3932H1.60729ZM0 10.1497V8.54289H1.60729V10.1497H0ZM0 7.30338V5.69662H1.60729V7.30338H0ZM0 4.45305V2.84628H1.60729V4.45305H0ZM2.85127 13V11.3932H4.45856V13H2.85127ZM5.69847 13V11.3932H7.30577V13H5.69847ZM8.54974 13V11.3932H10.157V13H8.54974Z'/%3E%3C/svg%3E") no-repeat center;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='black' d='M4.36989 10.1497C3.95035 10.1497 3.59239 10.001 3.29601 9.70365C2.99952 9.40631 2.85127 9.04894 2.85127 8.63153V1.51813C2.85127 1.09872 2.99952 0.74082 3.29601 0.444421C3.59239 0.14814 3.95035 0 4.36989 0H11.4814C11.899 0 12.2566 0.14814 12.554 0.444421C12.8513 0.74082 13 1.09872 13 1.51813V8.63153C13 9.04894 12.8513 9.40631 12.554 9.70365C12.2566 10.001 11.899 10.1497 11.4814 10.1497H4.36989ZM4.45856 8.54289H11.3927V1.60677H4.45856V8.54289ZM1.60729 11.3932V13C1.16243 13 0.783334 12.8434 0.470001 12.5302C0.156667 12.2169 0 11.8379 0 11.3932H1.60729ZM0 10.1497V8.54289H1.60729V10.1497H0ZM0 7.30338V5.69662H1.60729V7.30338H0ZM0 4.45305V2.84628H1.60729V4.45305H0ZM2.85127 13V11.3932H4.45856V13H2.85127ZM5.69847 13V11.3932H7.30577V13H5.69847ZM8.54974 13V11.3932H10.157V13H8.54974Z'/%3E%3C/svg%3E") no-repeat center;
+}
+
+/* Fine-tuned top-line icon alignment for wrapped appendix links */
+.ref-guide-content a.external-link.external-link--topline {
+  align-items: flex-start;
+}
+
+.ref-guide-content a.external-link.external-link--topline::before {
+  margin-top: 4px;
+}
+
+/* ===== Global component classes (Table, Quote, Boxed text, Image row) ===== */
+
+/* Section wrapper (border-bottom) */
+.ref-section {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  background: white;
+  overflow: hidden;
+}
+
+.ref-section__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ref-section__content--wide {
+  max-width: 1024px;
+}
+
+.ref-section__content--quote {
+  max-width: 670px;
+}
+
+/* Strand-colored text (use with .strand-max-orange, .strand-reading, etc.) */
+.ref-guide-content .ref-strand-text {
+  color: rgb(var(--strand-rgb));
+  font-weight: 600;
+}
+
+/* Figure width constraint (500px) */
+figure.ref-figure-500,
+figure.ref-figure-placeholder.ref-figure-500,
+.ref-guide-content figure.ref-figure-500,
+.ref-guide-content figure.ref-figure-placeholder.ref-figure-500 {
+  max-width: 500px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+figure.ref-figure-500 img:not(.image-zoom-trigger__icon),
+figure.ref-figure-placeholder.ref-figure-500 img:not(.image-zoom-trigger__icon),
+.ref-guide-content figure.ref-figure-500 img:not(.image-zoom-trigger__icon),
+.ref-guide-content figure.ref-figure-placeholder.ref-figure-500 img:not(.image-zoom-trigger__icon) {
+  width: 100%;
+  height: auto;
+}
+
+/* Figure width constraint (670px) */
+figure.ref-figure-670,
+figure.ref-figure-placeholder.ref-figure-670,
+.ref-guide-content figure.ref-figure-670,
+.ref-guide-content figure.ref-figure-placeholder.ref-figure-670 {
+  max-width: 670px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+figure.ref-figure-670 img:not(.image-zoom-trigger__icon),
+figure.ref-figure-placeholder.ref-figure-670 img:not(.image-zoom-trigger__icon),
+.ref-guide-content figure.ref-figure-670 img:not(.image-zoom-trigger__icon),
+.ref-guide-content figure.ref-figure-placeholder.ref-figure-670 img:not(.image-zoom-trigger__icon) {
+  width: 100%;
+  height: auto;
+}
+
+/* Flow row: horizontal oval/pill cards (reuse body + strong typography, table border) */
+.ref-guide-content .ref-flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+}
+
+.ref-guide-content .ref-flow-card {
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  width: 200px;
+  min-height: 160px;
+  padding: 14px 16px;
+  background: #fff;
+  text-align: center;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.ref-guide-content .ref-flow-card__title,
+.ref-guide-content .ref-flow-card__title strong {
+  margin: 0;
+  color: var(--body-color);
+  font-family: "VAG Rounded for BEC", "VAGRoundedforBEC", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.ref-guide-content .ref-flow-card__desc {
+  margin: 0;
+  color: var(--body-color);
+  font-family: "VAG Rounded for BEC", "VAGRoundedforBEC", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* Table (div-based and real <table> supported) */
+.ref-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Real <table> element: keep table layout */
+table.ref-table {
+  display: table;
+  border-collapse: collapse;
+}
+table.ref-table tr {
+  display: table-row;
+}
+table.ref-table th.ref-table__header-cell,
+table.ref-table td.ref-table__cell {
+  display: table-cell;
+  flex: none;
+}
+table.ref-table .ref-table__header-cell .ref-table__cell-inner,
+table.ref-table .ref-table__cell .ref-table__cell-inner {
+  display: block;
+}
+table.ref-table th.ref-table__header-cell--full-width {
+  width: 100%;
+}
+
+table.ref-table th.ref-table__header-cell {
+  min-height: 44px;
+  vertical-align: middle;
+  text-align: center;
+  background: var(--bg-table-header);
+}
+
+table.ref-table th.ref-table__header-cell,
+table.ref-table th.ref-table__header-cell .ref-table__cell-inner {
+  color: var(--body-color);
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.ref-guide-content table.ref-table--kp-grid th.ref-table__header-cell--corner-hidden {
+  box-shadow: none;
+  outline: none;
+  padding: 10px;
+  border-width: initial;
+  border-style: none;
+  border-color: initial;
+  border-image: initial;
+  background: transparent;
+}
+
+.ref-guide-content table.ref-table--kp-grid td.ref-table__cell--grade {
+  color: var(--body-color);
+  vertical-align: middle;
+  background: transparent;
+  border: 1px solid var(--border-light);
+}
+
+.ref-guide-content table.ref-table--kp-grid th.ref-table__header-cell--unit .ref-table__cell-inner {
+  text-align: center;
+}
+
+.ref-guide-content table.ref-table--kp-grid td.ref-table__cell {
+  text-align: center;
+}
+
+/* Grade row outline (kp-grid): same treatment for each grade row */
+.ref-guide-content table.ref-table--kp-grid tr.kp-grade-k-row,
+.ref-guide-content table.ref-table--kp-grid tr.kp-grade-1-row,
+.ref-guide-content table.ref-table--kp-grid tr.kp-grade-2-row,
+.ref-guide-content table.ref-table--kp-grid tr.kp-grade-3-row,
+.ref-guide-content table.ref-table--kp-grid tr.kp-grade-4-row,
+.ref-guide-content table.ref-table--kp-grid tr.kp-grade-5-row {
+  outline: 2px solid rgb(40, 40, 40);
+  outline-offset: -2px;
+}
+
+.ref-table__row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.ref-table__header-cell,
+.ref-table__cell {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 20px;
+  outline: 1px solid var(--border-light);
+  outline-offset: -1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ref-table__header-cell {
+  background: var(--bg-table-header);
+  min-height: 44px;
+  justify-content: center;
+}
+
+.ref-table__header-cell .ref-table__cell-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.ref-table__header-cell,
+.ref-table__header-cell .ref-table__cell-inner {
+  color: var(--body-color);
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* P Semi Bold: optional semibold weight for table headers */
+.ref-table__header-cell .ref-table__cell-inner--semibold,
+.ref-table__cell .ref-table__cell-inner--semibold {
+  font-weight: 600;
+}
+
+/* P 14px Semi Bold: 14px font + semibold for table headers */
+.ref-table__header-cell .ref-table__cell-inner--14px-semibold,
+.ref-table__cell .ref-table__cell-inner--14px-semibold {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+table.ref-table th.ref-table__header-cell .ref-table__cell-inner--14px-semibold,
+table.ref-table td.ref-table__cell .ref-table__cell-inner--14px-semibold {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+/* Knowledge Progression: Consistent Knowledge Strands Across K-5 */
+.ref-guide-content table.ref-table--strands {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 100%;
+}
+
+.ref-guide-content table.ref-table--strands th.ref-table__header-cell:not(.ref-table__header-cell--full-width),
+.ref-guide-content table.ref-table--strands td.ref-table__cell {
+  width: 12.5%;
+}
+
+.ref-guide-content table.ref-table--strands thead tr:nth-child(2) th.ref-table__header-cell {
+  padding: 10px;
+}
+
+.ref-guide-content table.ref-table--strands .ref-table__cell-inner {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.ref-guide-content table.ref-table--strands th.ref-table__header-cell,
+.ref-guide-content table.ref-table--strands td.ref-table__cell {
+  vertical-align: top;
+  padding: 10px;
+}
+
+/* Knowledge Progression: Knowledge cumulatively builds across grades */
+.ref-guide-content table.ref-table--kp-grid {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 100%;
+}
+
+.ref-guide-content table.ref-table--kp-grid th.ref-table__header-cell,
+.ref-guide-content table.ref-table--kp-grid td.ref-table__cell {
+  width: 11.111%;
+}
+
+.ref-guide-content table.ref-table--kp-grid thead th.ref-table__header-cell {
+  padding: 10px;
+}
+
+.ref-guide-content table.ref-table--kp-grid th.ref-table__header-cell,
+.ref-guide-content table.ref-table--kp-grid td.ref-table__cell {
+  vertical-align: top;
+  padding: 10px;
+}
+
+.ref-table__header-cell--full-width {
+  flex: 1 1 100%;
+}
+
+/* Keep wide tables contained within content shell (scroll instead of spilling outside <main>) */
+.ref-guide-content .table-responsive-xl {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Match requested behavior:
+   - no horizontal scroll on large+ screens (fit main width)
+   - horizontal scroll below large breakpoint */
+@media (max-width: 1199.98px) {
+  .ref-guide-content .table-responsive-xl {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ref-guide-content table.ref-table--strands,
+  .ref-guide-content table.ref-table--kp-grid {
+    min-width: 1024px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ref-guide-content .table-responsive-xl {
+    overflow: visible;
+  }
+
+  .ref-guide-content table.ref-table--strands,
+  .ref-guide-content table.ref-table--kp-grid {
+    min-width: 100%;
+  }
+}
+
+/* When a table (or ancestor) has a strand class: header uses strand bg + white text */
+.strand-reading .ref-table__header-cell,
+.strand-phonics .ref-table__header-cell,
+.strand-writing .ref-table__header-cell,
+.strand-max-blue .ref-table__header-cell,
+.strand-max-orange .ref-table__header-cell,
+/* Or apply strand class on individual header cell */
+.ref-table__header-cell.strand-reading,
+.ref-table__header-cell.strand-phonics,
+.ref-table__header-cell.strand-writing,
+.ref-table__header-cell.strand-max-blue,
+.ref-table__header-cell.strand-max-orange {
+  background: rgb(var(--strand-rgb));
+  outline-color: rgba(255, 255, 255, 0.3);
+}
+.strand-reading .ref-table__header-cell .ref-table__cell-inner,
+.strand-phonics .ref-table__header-cell .ref-table__cell-inner,
+.strand-writing .ref-table__header-cell .ref-table__cell-inner,
+.strand-max-blue .ref-table__header-cell .ref-table__cell-inner,
+.strand-max-orange .ref-table__header-cell .ref-table__cell-inner,
+.ref-table__header-cell.strand-reading .ref-table__cell-inner,
+.ref-table__header-cell.strand-phonics .ref-table__cell-inner,
+.ref-table__header-cell.strand-writing .ref-table__cell-inner,
+.ref-table__header-cell.strand-max-blue .ref-table__cell-inner,
+.ref-table__header-cell.strand-max-orange .ref-table__cell-inner {
+  color: #fff;
+}
+
+/* Explicit table modifier for MAX blue headers */
+.ref-guide-content table.ref-table--max-blue th.ref-table__header-cell {
+  background: rgb(var(--color-max-blue-rgb));
+  outline-color: rgba(255, 255, 255, 0.3);
+}
+
+.ref-guide-content table.ref-table--max-blue th.ref-table__header-cell .ref-table__cell-inner {
+  color: #fff;
+}
+
+.ref-guide-content table.ref-table--reading th.ref-table__header-cell {
+  background: rgb(var(--color-reading-rgb));
+  outline-color: rgba(255, 255, 255, 0.3);
+}
+
+.ref-guide-content table.ref-table--reading th.ref-table__header-cell .ref-table__cell-inner {
+  color: #fff;
+}
+
+.ref-guide-content table.ref-table--phonics th.ref-table__header-cell {
+  background: rgb(var(--color-phonics-rgb));
+  outline-color: rgba(255, 255, 255, 0.3);
+}
+
+.ref-guide-content table.ref-table--phonics th.ref-table__header-cell .ref-table__cell-inner {
+  color: #fff;
+}
+
+.ref-guide-content table.ref-table--writing th.ref-table__header-cell {
+  background: rgb(var(--color-writing-rgb));
+  outline-color: rgba(255, 255, 255, 0.3);
+}
+
+.ref-guide-content table.ref-table--writing th.ref-table__header-cell .ref-table__cell-inner {
+  color: #fff;
+}
+
+.ref-guide-content table.ref-table--max-orange th.ref-table__header-cell {
+  background: rgb(var(--color-max-orange-rgb));
+  outline-color: rgba(255, 255, 255, 0.3);
+}
+
+.ref-guide-content table.ref-table--max-orange th.ref-table__header-cell .ref-table__cell-inner {
+  color: #fff;
+}
+
+/* Strand on individual body cell (ref-table__cell) */
+.ref-table__cell.strand-reading,
+.ref-table__cell.strand-phonics,
+.ref-table__cell.strand-writing,
+.ref-table__cell.strand-max-blue,
+.ref-table__cell.strand-max-orange {
+  background: rgb(var(--strand-rgb));
+  outline-color: rgba(255, 255, 255, 0.3);
+}
+.ref-table__cell.strand-reading .ref-table__cell-inner,
+.ref-table__cell.strand-phonics .ref-table__cell-inner,
+.ref-table__cell.strand-writing .ref-table__cell-inner,
+.ref-table__cell.strand-max-blue .ref-table__cell-inner,
+.ref-table__cell.strand-max-orange .ref-table__cell-inner {
+  color: #fff;
+}
+
+.ref-table__cell .ref-table__cell-inner {
+  color: var(--body-color);
+  font-size: 14px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+/* ===== Learning outcomes table (strand stripe + circle/square markers) =====
+ * Add a strand class on the table or an ancestor to change stripe and circle color.
+ * Structure: <table class="ref-lo-table [strand-reading|strand-phonics|...]">, section rows with ref-lo-section-row.
+ */
+.ref-guide-content .ref-lo-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-family: "VAG Rounded for BEC", "VAGRoundedforBEC", sans-serif;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--body-color);
+  margin-bottom: 1.5rem;
+}
+
+.ref-guide-content .ref-lo-table th,
+.ref-guide-content .ref-lo-table td {
+  padding: 10px 14px;
+  vertical-align: top;
+  border: 1px solid var(--border-light);
+  text-align: left;
+}
+
+.ref-guide-content .ref-lo-table th:first-child,
+.ref-guide-content .ref-lo-table td:first-child {
+  border-left-width: 8px;
+  border-left-color: rgb(var(--strand-rgb));
+  width: 65%;
+}
+
+.ref-guide-content .ref-lo-table th:nth-child(2),
+.ref-guide-content .ref-lo-table td:nth-child(2),
+.ref-guide-content .ref-lo-table th:nth-child(3),
+.ref-guide-content .ref-lo-table td:nth-child(3) {
+  width: 17.5%;
+}
+
+.ref-guide-content .ref-lo-section-row td {
+  background: var(--bg-table-header);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Circle (strand color) and square (black) markers — strand class on table changes circle */
+.ref-guide-content .ref-lo-marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 14px;
+}
+
+.ref-guide-content .ref-lo-marker-fill {
+  background: rgb(var(--strand-rgb));
+}
+
+.ref-guide-content .ref-lo-marker-outline {
+  border: 2px solid rgb(var(--strand-rgb));
+  background: #fff;
+}
+
+.ref-guide-content .ref-lo-marker-assessed {
+  border-radius: 0;
+  background: #282828;
+}
+
+
+/* Quote */
+.ref-quote {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 670px;
+}
+
+.ref-quote__icon {
+  width: 24px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: rgb(var(--strand-rgb));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill='black' d='M10.6565 19.9902H0V11.7834C0 8.76204 0.628777 6.37759 1.88633 4.63008C3.14388 2.88257 5.29969 1.33921 8.35375 0L10.6565 4.36061C8.77838 5.24253 7.47999 6.12445 6.76139 7.00637C6.04279 7.87196 5.64266 8.90086 5.561 10.0931H10.6565V19.9902ZM23.0769 19.9902H12.4204V11.7834C12.4204 8.76204 13.0492 6.37759 14.3067 4.63008C15.5643 2.88257 17.7201 1.33921 20.7741 0L23.0769 4.36061C21.1988 5.24253 19.9004 6.12445 19.1818 7.00637C18.4632 7.87196 18.063 8.90086 17.9814 10.0931H23.0769V19.9902Z'/%3E%3C/svg%3E") no-repeat center;
+  mask-size: 24px 20px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill='black' d='M10.6565 19.9902H0V11.7834C0 8.76204 0.628777 6.37759 1.88633 4.63008C3.14388 2.88257 5.29969 1.33921 8.35375 0L10.6565 4.36061C8.77838 5.24253 7.47999 6.12445 6.76139 7.00637C6.04279 7.87196 5.64266 8.90086 5.561 10.0931H10.6565V19.9902ZM23.0769 19.9902H12.4204V11.7834C12.4204 8.76204 13.0492 6.37759 14.3067 4.63008C15.5643 2.88257 17.7201 1.33921 20.7741 0L23.0769 4.36061C21.1988 5.24253 19.9004 6.12445 19.1818 7.00637C18.4632 7.87196 18.063 8.90086 17.9814 10.0931H23.0769V19.9902Z'/%3E%3C/svg%3E") no-repeat center;
+  -webkit-mask-size: 24px 20px;
+}
+
+.ref-quote__body {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ref-quote__text {
+  color: var(--body-color);
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.ref-quote__attribution {
+  color: var(--body-color);
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* Boxed text — box sizes (per design)
+   • Outer: 20px padding on all sides (top, right, bottom, left)
+   • Internal: 10px gap between H3, P Semibold, and paragraph
+*/
+.ref-boxed-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: 1024px;
+}
+
+.ref-boxed {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 20px;
+  border-radius: 8px;
+  outline: 1px solid var(--border-light);
+  outline-offset: -1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ref-boxed__title,
+.ref-boxed__subtitle,
+.ref-boxed__text {
+  margin: 0; /* no extra space — gap alone controls spacing (match Figma) */
+}
+
+/* Box h3: no padding (override .ref-guide-content h3) */
+.ref-guide-content .ref-boxed .ref-boxed__title {
+  padding: 0;
+}
+
+.ref-boxed__title {
+  color: var(--body-color);
+  font-size: 22px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.ref-boxed .ref-boxed__subtitle {
+  color: var(--body-color);
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.ref-boxed__text {
+  color: var(--body-color);
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* Text-set flow cards (conceptually coherent K-1) */
+.ref-boxed-row--top-align.unit-textset-flow {
+  --flow-connector-size: 44px;
+  --flow-card-min-height: 220px;
+  --flow-card-border: var(--border-light);
+  --flow-line-color: #282828;
+  --flow-arrow-size: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--flow-connector-size) minmax(0, 1fr) var(--flow-connector-size) minmax(0, 1.85fr);
+  align-items: stretch;
+  gap: 0;
+}
+
+.ref-boxed-row--top-align.unit-textset-flow .ref-boxed {
+  border-radius: 12px;
+  border: 1px solid var(--flow-card-border);
+  background: transparent;
+  min-height: var(--flow-card-min-height);
+}
+
+.ref-boxed-row--top-align.unit-textset-flow .ref-boxed__title {
+  padding: 0;
+  margin: 0 0 2px;
+}
+
+.ref-boxed-row--top-align.unit-textset-flow .ref-boxed__text,
+.ref-boxed-row--top-align.unit-textset-flow .ref-boxed ul {
+  margin: 0;
+}
+
+.unit-textset-connector {
+  position: relative;
+  align-self: center;
+  width: var(--flow-connector-size);
+  height: 2px;
+  background: var(--flow-line-color);
+}
+
+.unit-textset-connector--arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: var(--flow-arrow-size) solid var(--flow-line-color);
+}
+
+@media (max-width: 991px) {
+  .ref-boxed-row--top-align.unit-textset-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .unit-textset-connector {
+    justify-self: center;
+    width: 2px;
+    height: 24px;
+  }
+
+  .unit-textset-connector--arrow::after {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -1px;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: var(--flow-arrow-size) solid var(--flow-line-color);
+    border-bottom: 0;
+  }
+}
+
+/* Image row with captions — uses Bootstrap .row .col for layout */
+.ref-image-row .col {
+  min-width: 0; /* allow column to shrink so content doesn't overflow */
+}
+
+.ref-image-caption-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ref-image-placeholder {
+  display: block;
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  height: 150px;
+}
+
+.ref-image-placeholder img {
+  display: block;
+  height: 150px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.ref-image-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ref-image-caption__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ref-image-caption__title {
+  color: black;
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.ref-image-caption__desc {
+  color: var(--body-color);
+  font-size: 16px;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* ===== Knowledge Progression: Backward Design steps (connector line + arrow between steps) ===== */
+.ref-guide-content .kp-backward-design {
+  --kp-connector-gap: 36px;
+  --kp-connector-width: 3px;
+  --kp-line-color: var(--flow-line-color, #282828);
+  --kp-arrow-half: 10px;
+  --kp-arrow-size: 14px;
+  position: relative;
+  max-width: 670px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ref-guide-content .kp-backward-design__step {
+  position: relative;
+  margin-bottom: 36px;
+  font-size: 1rem;
+  line-height: 1.5;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px;
+  padding: 1.25rem;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: #fff;
+  overflow: visible;
+  z-index: 2;
+}
+
+/* Connector line below each step (except last) */
+.ref-guide-content .kp-backward-design__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--kp-connector-gap));
+  transform: translateX(-50%);
+  width: var(--kp-connector-width);
+  height: var(--kp-connector-gap);
+  background: var(--kp-line-color);
+  z-index: 1;
+}
+
+.ref-guide-content .kp-backward-design__step:nth-last-child(2)::after {
+  bottom: calc(-1 * var(--kp-connector-gap));
+  height: var(--kp-connector-gap);
+  z-index: 1;
+}
+
+.ref-guide-content .kp-backward-design__step:nth-last-child(2)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--kp-connector-gap) - 2px);
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: var(--kp-arrow-half) solid transparent;
+  border-right: var(--kp-arrow-half) solid transparent;
+  border-top: var(--kp-arrow-size) solid var(--kp-line-color);
+  z-index: 3;
+}
+
+.ref-guide-content .kp-backward-design__step:nth-last-child(2) {
+  z-index: 4;
+}
+
+/* Keep all boxes above connector lines/arrows */
+
+.ref-guide-content .kp-backward-design__step strong {
+  display: block;
+  font-weight: 600;
+}
+
+.ref-guide-content .kp-backward-design__step ul {
+  padding-left: 1.25rem;
+}
+
+/* ===== Knowledge strand cards (program overview: FS, Read, Write) — Figma spec ===== */
+.ref-guide-content .kb-strand-card {
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ===== Development Team reusable content styles ===== */
+.ref-guide-content .dev-team-quote {
+  color: var(--body-color);
+  font-size: 16px;
+  line-height: 24px;
+  font-style: italic;
+}
+
+.ref-guide-content .dev-team-quote-source {
+  color: var(--body-color);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.ref-guide-content .dev-team-footnote {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ref-guide-content .kb-strand-card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.ref-guide-content .kb-strand-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ref-guide-content .kb-strand-card--fs .kb-strand-num {
+  background: rgb(var(--color-strand-card-fs-rgb));
+}
+
+.ref-guide-content .kb-strand-card--read .kb-strand-num {
+  background: rgb(var(--color-strand-card-read-rgb));
+}
+
+.ref-guide-content .kb-strand-card--write .kb-strand-num {
+  background: rgb(var(--color-strand-card-write-rgb));
+}
+
+.ref-guide-content .kb-strand-title {
+  margin: 0;
+  font-family: "VAGRoundedforBEC", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.ref-guide-content .kb-strand-title--fs { color: rgb(var(--color-strand-card-fs-rgb)); }
+.ref-guide-content .kb-strand-title--read { color: rgb(var(--color-strand-card-read-rgb)); }
+.ref-guide-content .kb-strand-title--write { color: rgb(var(--color-strand-card-write-rgb)); }
+
+.ref-guide-content .kb-strand-desc {
+  margin: 0;
+  color: var(--body-color);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+
+/* ===== Program resources (program overview: image cards grid) ===== */
+.program-resources,
+.ref-guide-content .program-resources {
+  margin-bottom: 0;
+}
+
+.program-resources__row--gap-30,
+.ref-guide-content .program-resources__row--gap-30 {
+  row-gap: 30px;
+}
+
+.program-resources__student,
+.ref-guide-content .program-resources__student {
+  margin-top: 0;
+}
+
+.ref-guide-content .image-zoom-trigger {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  top: auto;
+  transform: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ref-guide-content .image-zoom-trigger__icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Poured image groups: style one pasted group at container level (no per-image classes) */
+.ref-guide-content :is(p, figure):has(> img:not(.image-zoom-trigger__icon):not(.ref-guide-icon) + img:not(.image-zoom-trigger__icon):not(.ref-guide-icon)) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.ref-guide-content :is(p, figure):has(> img:not(.image-zoom-trigger__icon):not(.ref-guide-icon) + img:not(.image-zoom-trigger__icon):not(.ref-guide-icon))
+  > img:not(.image-zoom-trigger__icon):not(.ref-guide-icon) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+/* Program resources grid: control Bootstrap row gutters for card rows */
+.ref-guide-content .program-resources .row.program-resources__row--gap-30 {
+  --bs-gutter-x: 0;
+  column-gap: 30px;
+}
+
+.ref-guide-content .program-resources .row {
+  --bs-gutter-x: 30px;
+  --bs-gutter-y: 1rem;
+}
+
+/* Two-image rows: force 40px gap */
+.ref-guide-content .image-pair-row {
+  --bs-gutter-x: 40px;
+  --bs-gutter-y: 1rem;
+}
+
+.ref-guide-content .image-pair-row > [class*="col"] {
+  display: flex;
+}
+
+.ref-guide-content .image-pair-row > [class*="col"] > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.img-border-light {
+  border: 1px solid #E0E3EB;
+}
+
+/* Overview image cards (small product thumb + label) */
+.overview-image-card,
+.ref-guide-content .overview-image-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 118px;
+  max-width: 100%;
+}
+
+.overview-image-card img,
+.ref-guide-content .overview-image-card img {
+  width: 118px;
+  height: 150px;
+  border: 1px solid #dee2e6;
+  object-fit: cover;
+  display: block;
+}
+
+.overview-image-card__media,
+.ref-guide-content .overview-image-card__media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overview-image-card__media img,
+.ref-guide-content .overview-image-card__media img {
+  width: 118px;
+  height: 150px;
+  border: 1px solid #dee2e6;
+  object-fit: cover;
+}
+
+.overview-image-card--wide img,
+.overview-image-card--wide .overview-image-card__media img,
+.ref-guide-content .overview-image-card--wide img,
+.ref-guide-content .overview-image-card--wide .overview-image-card__media img {
+  width: 100%;
+  max-width: 260px;
+  height: 150px;
+}
+
+.overview-image-card--multi-2 .overview-image-card__media img,
+.overview-image-card--multi-3 .overview-image-card__media img,
+.overview-image-card--multi-4 .overview-image-card__media img,
+.ref-guide-content .overview-image-card--multi-2 .overview-image-card__media img,
+.ref-guide-content .overview-image-card--multi-3 .overview-image-card__media img,
+.ref-guide-content .overview-image-card--multi-4 .overview-image-card__media img {
+  width: 118px;
+}
+
+.overview-card-label,
+.ref-guide-content .overview-card-label {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--body-color);
+  max-width: 126px;
+  overflow-wrap: break-word;
+}
+
+.overview-image-card .overview-card-label,
+.ref-guide-content .overview-image-card .overview-card-label {
+  max-width: 126px;
+}
+
+.overview-card-label strong,
+.ref-guide-content .overview-card-label strong {
+  display: block;
+}
+
+/* Program Resources K–1: match Figma layout (card width from media, label full width) */
+.ref-guide-content .program-resources .overview-image-card {
+  width: auto;
+  min-width: 118px;
+}
+
+.ref-guide-content .program-resources .overview-image-card:not(.overview-image-card--multi):not(.overview-image-card--wide) {
+  width: 80px;
+}
+
+.ref-guide-content .program-resources .overview-image-card:not(.overview-image-card--wide) img,
+.ref-guide-content .program-resources .overview-image-card__media img {
+  width: 120px;
+}
+
+.ref-guide-content .program-resources .overview-image-card__media {
+  flex-wrap: nowrap;
+}
+
+.ref-guide-content .program-resources .overview-card-label,
+.ref-guide-content .program-resources .overview-image-card .overview-card-label {
+  max-width: 350px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.ref-guide-content .program-resources .overview-card-label strong,
+.ref-guide-content .program-resources .overview-image-card .overview-card-label strong {
+  font-weight: 600;
+}
+
+/* Program Resources K–1: responsive images and cards */
+.ref-guide-content .program-resources .overview-image-card img,
+.ref-guide-content .program-resources .overview-image-card__media img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* Small viewports: cards and rows wrap, images scale down */
+@media (max-width: 991px) {
+  .ref-guide-content .program-resources .row.program-resources__row--gap-30 {
+    flex-wrap: wrap;
+    row-gap: 1.5rem;
+    column-gap: 1.5rem;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card img,
+  .ref-guide-content .program-resources .overview-image-card__media img {
+    height: 150px;
+    aspect-ratio: auto;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card--wide img {
+    aspect-ratio: auto;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card--multi-2,
+  .ref-guide-content .program-resources .overview-image-card--multi-3,
+  .ref-guide-content .program-resources .overview-image-card--multi-4 {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card__media {
+    flex-wrap: wrap;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card:not(.overview-image-card--multi):not(.overview-image-card--wide) {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card--wide {
+    max-width: 100%;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card--wide img {
+    max-width: none;
+    width: auto;
+    height: 150px;
+  }
+
+  .ref-guide-content .program-resources .overview-card-label,
+  .ref-guide-content .program-resources .overview-image-card .overview-card-label {
+    max-width: none;
+  }
+
+  .ref-guide-content .program-resources .pr-card-w406,
+  .ref-guide-content .program-resources .pr-card-w470,
+  .ref-guide-content .program-resources .pr-card-w220,
+  .ref-guide-content .program-resources .pr-card-w205,
+  .ref-guide-content .program-resources .pr-card-multi-6 {
+    width: 100% !important;
+    max-width: 100%;
+  }
+}
+
+/* Extra small: single-column feel, smaller thumbnails in multi cards */
+@media (max-width: 575px) {
+  .ref-guide-content .program-resources .overview-image-card img,
+  .ref-guide-content .program-resources .overview-image-card__media img {
+    width: auto;
+    min-width: 0;
+    height: 150px;
+    aspect-ratio: auto;
+  }
+
+  .ref-guide-content .program-resources .overview-image-card--multi-2 .overview-image-card__media,
+  .ref-guide-content .program-resources .overview-image-card--multi-3 .overview-image-card__media,
+  .ref-guide-content .program-resources .overview-image-card--multi-4 .overview-image-card__media {
+    justify-content: flex-start;
+  }
+
+  .ref-guide-content .program-resources .row.program-resources__row--gap-30 {
+    column-gap: 1rem;
+    row-gap: 1.25rem;
+  }
+}
+
+
+/* ===== Merged from utilities.css ===== */
+/* Spacing utility classes */
+
+/* margin-top */
+.mt-0 { margin-top: 0; }
+.mt-5 { margin-top: 5px; }
+.mt-10 { margin-top: 10px; }
+.mt-15 { margin-top: 15px; }
+.mt-20 { margin-top: 20px; }
+.mt-25 { margin-top: 25px; }
+.mt-30 { margin-top: 30px; }
+.mt-35 { margin-top: 35px; }
+.mt-40 { margin-top: 40px; }
+.mt-45 { margin-top: 45px; }
+.mt-50 { margin-top: 50px; }
+.mt-60 { margin-top: 60px; }
+
+/* margin-bottom */
+.mb-0 { margin-bottom: 0; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-5 { margin-bottom: 5px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-15 { margin-bottom: 15px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-25 { margin-bottom: 25px; }
+.mb-30 { margin-bottom: 30px; }
+.mb-35 { margin-bottom: 35px; }
+.mb-40 { margin-bottom: 40px; }
+.mb-45 { margin-bottom: 45px; }
+.mb-50 { margin-bottom: 50px; }
+.mb-60 { margin-bottom: 60px; }
+
+/* margin-left */
+.ml-5 { margin-left: 5px; }
+.ml-10 { margin-left: 10px; }
+.ml-15 { margin-left: 15px; }
+.ml-20 { margin-left: 20px; }
+.ml-25 { margin-left: 25px; }
+.ml-30 { margin-left: 30px; }
+.ml-35 { margin-left: 35px; }
+.ml-40 { margin-left: 40px; }
+
+/* margin-right */
+.mr-5 { margin-right: 5px; }
+.mr-10 { margin-right: 10px; }
+.mr-15 { margin-right: 15px; }
+.mr-20 { margin-right: 20px; }
+.mr-25 { margin-right: 25px; }
+.mr-30 { margin-right: 30px; }
+.mr-35 { margin-right: 35px; }
+.mr-40 { margin-right: 40px; }
+
+/* padding-top */
+.pt-3 { padding-top: 12px !important; }
+.pt-5 { padding-top: 5px !important; }
+.pt-10 { padding-top: 10px !important; }
+.pt-15 { padding-top: 15px !important; }
+.pt-20 { padding-top: 20px !important; }
+.pt-25 { padding-top: 25px !important; }
+.pt-30 { padding-top: 30px !important; }
+.pt-35 { padding-top: 35px !important; }
+.pt-40 { padding-top: 40px !important; }
+.pt-45 { padding-top: 45px !important; }
+.pt-50 { padding-top: 50px !important; }
+.pt-60 { padding-top: 60px !important; }
+
+/* padding-bottom */
+.pb-0 { padding-bottom: 0 !important; }
+.pb-2 { padding-bottom: 8px !important; }
+.pb-3 { padding-bottom: 12px !important; }
+.pb-5 { padding-bottom: 5px !important; }
+.pb-10 { padding-bottom: 10px !important; }
+.pb-12 { padding-bottom: 12px !important; }
+.pb-15 { padding-bottom: 15px !important; }
+.pb-16 { padding-bottom: 16px !important; }
+.pb-20 { padding-bottom: 20px !important; }
+.pb-25 { padding-bottom: 25px !important; }
+.pb-30 { padding-bottom: 30px !important; }
+.pb-35 { padding-bottom: 35px !important; }
+.pb-40 { padding-bottom: 40px !important; }
+.pb-45 { padding-bottom: 45px !important; }
+.pb-50 { padding-bottom: 50px !important; }
+.pb-60 { padding-bottom: 60px !important; }
+
+/* padding-left */
+.pl-5 { padding-left: 5px !important; }
+.pl-10 { padding-left: 10px !important; }
+.pl-15 { padding-left: 15px !important; }
+.pl-20 { padding-left: 20px !important; }
+.pl-25 { padding-left: 25px !important; }
+.pl-30 { padding-left: 30px !important; }
+.pl-35 { padding-left: 35px !important; }
+.pl-40 { padding-left: 40px !important; }
+
+/* padding-right */
+.pr-5 { padding-right: 5px !important; }
+.pr-10 { padding-right: 10px !important; }
+.pr-15 { padding-right: 15px !important; }
+.pr-20 { padding-right: 20px !important; }
+.pr-25 { padding-right: 25px !important; }
+.pr-30 { padding-right: 30px !important; }
+.pr-35 { padding-right: 35px !important; }
+.pr-40 { padding-right: 40px !important; }
+
+/* gap */
+.gap-0 { gap: 0; }
+
+/* content measure helper */
+.max-670 { max-width: 670px; }
+
+/* section spacing */
+.content-block { padding-bottom: 60px; }
+.content-block:last-child,
+.content-block > :last-child:not(.ref-boxed):not(.kp-backward-design__step),
+.content-block > :last-child > :last-child:not(.ref-boxed):not(.kp-backward-design__step),
+.content-block > :last-child > :last-child > :last-child:not(.ref-boxed):not(.kp-backward-design__step) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Shared content spacing rhythm (layout spacing only) */
+
+/* Reset block margins for rhythm-controlled elements */
+.ref-guide-content :where(h2, h3, p, ul, ol) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Heading spacing */
+.ref-guide-content h2 {
+  padding-bottom: 16px;
+}
+
+.ref-guide-content h3 {
+  padding-top: 0;
+  padding-bottom: 10px;
+}
+
+/* Default body/list rhythm in content area */
+.ref-guide-content :where(p, ul, ol) {
+  padding-bottom: 16px;
+}
+
+/* Do not apply paragraph/list rhythm inside cards/tables/components */
+.ref-guide-content :is(
+  .card,
+  .ref-boxed,
+  .ref-callout-card,
+  .ref-flow-card,
+  .ref-image-caption,
+  .ref-quote,
+  .unit-kb-flow-card,
+  .overview-image-card,
+  .kb-strand-card,
+  .eq-highlight-card,
+  .eq-enduring-card,
+  table,
+  .table
+) :is(p, ul, ol) {
+  padding-bottom: 0;
+}
+
+.h3-section {
+  padding-bottom: 20px;
+}
+
+.h3-section:last-child,
+.h3-section > :last-child:not(.ref-boxed):not(.kp-backward-design__step),
+.h3-section > :last-child > :last-child:not(.ref-boxed):not(.kp-backward-design__step),
+.h3-section > :last-child > :last-child > :last-child:not(.ref-boxed):not(.kp-backward-design__step) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+
+figure {
+    margin: 0;
+}
